@@ -56,6 +56,7 @@ WHITELIST_KEEP = {
     'omegamon alter-b', 'alter-b', 'ab',
     'omegamon zwart d', 'zwart d', 'zd',
     'alphamon ouryuken x', 'aox',
+    'alphamon ouryuken', 'alphamon',
     'zeedgarurumon',
     # Specific map names and items to keep safe
     'versandi terminal', 'verdandi terminal',

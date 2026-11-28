@@ -272,12 +272,18 @@ WHITELIST_KEEP = {
     'omegamon alter-b', 'alter-b', 'ab',
     'omegamon zwart d', 'zwart d', 'zd',
     'alphamon ouryuken x', 'aox',
+    'alphamon ouryuken', 'alphamon',
     'zeedgarurumon',
     # Specific map names and items to keep safe
     'versandi terminal', 'verdandi terminal',
     'uprising flame', 'uprising flame (easy mode)', 'uprising flame (hard mode)', 'uprising flame (instance dungeon)',
     'd-terminal underground summon square',
     'gankoomon', 'kaisergreymon', 'kaiserleomon', 'flamedramon'
+}
+
+ARROW_FILENAMES = {
+    '8594.png', '8595.png', '8596.png', '7895.png', '8257.png', '%e2%86%b3.png',
+    '8594', '8595', '8596', '7895', '8257', 'e2%86%b3'
 }
 
 # Substrings that uniquely identify removed maps, areas, dungeons and items beyond Verdandi and Odaiba
@@ -637,14 +643,49 @@ def transform_page_html(title="Main Page"):
           font-weight: bold !important;
           padding: 0 1px !important;
         }
+        /* Ad & Discover More purge */
+        #siteNotice,
+        .vector-2022-ad,
+        .vector-sitenotice-container,
+        ins.adsbygoogle,
+        .google-auto-placed,
+        .google-aiuf,
+        .goog-rtopics,
+        .goog-rentries,
+        [id^="aswift_"],
+        iframe[src*="google"],
+        iframe[name*="google"] {
+          display: none !important;
+          visibility: hidden !important;
+          height: 0 !important;
+          width: 0 !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: hidden !important;
+        }
         """
         head.append(style_override)
 
-    # 2. Decompose external ads, beacons, tracking scripts
+    # 2. Decompose external ads, beacons, tracking scripts, Discover more
     for s in list(soup.find_all("script")):
         src = s.get("src", "")
         if any(k in src for k in ["pagead", "googletagmanager", "fundingchoices", "cloudflare", "load.php"]):
             s.decompose()
+
+    for ad in list(soup.find_all(lambda el: el.name in ['ins', 'div', 'iframe'] and (
+        any(k in str(el.get('class', [])) for k in ['vector-2022-ad', 'adsbygoogle', 'google-auto-placed', 'google-aiuf', 'goog-rtopics', 'goog-rentries']) or
+        any(k in str(el.get('id', '')) for k in ['vector-2022-leaderboard-ad', 'siteNotice']) or
+        (el.name == 'iframe' and any(k in el.get('src', '') for k in ['google', 'recaptcha', 'sodar', 'doubleclick']))
+    ))):
+        ad.decompose()
+
+    for el in list(soup.find_all(string=lambda t: t and 'Discover more' in t)):
+        p = el.parent
+        top = p.find_parent(lambda a: any(k in str(a.get('class', [])) for k in ['goog-rtopics', 'google-aiuf', 'vector-2022-ad', 'adsbygoogle', 'siteNotice']))
+        if top:
+            top.decompose()
+        elif p:
+            p.decompose()
 
     # 3. Rebrand Title Tag
     if soup.title and soup.title.string:
@@ -836,7 +877,16 @@ def transform_page_html(title="Main Page"):
             if any(k in tr_text for k in bad_row_keywords):
                 tr.decompose()
             elif any(kw in tr_text for kw in POST_OX_KEYWORDS):
-                if 'omegamon x' not in tr_text and 'zeedgarurumon' not in tr_text:
+                # Check if the row contains ANY kept / whitelisted Digimon or valid links
+                links = tr.find_all("a", href=True)
+                has_kept_digimon = False
+                if links:
+                    for l in links:
+                        ltitle = (l.get("title") or l.get_text() or "").strip().lower()
+                        if ltitle in WHITELIST_KEEP or (ltitle and not is_excluded_page(ltitle)):
+                            has_kept_digimon = True
+                            break
+                if not has_kept_digimon and 'omegamon x' not in tr_text and 'zeedgarurumon' not in tr_text:
                     tr.decompose()
 
     # 8. Resolve all Image src attributes and strip srcset
@@ -892,13 +942,24 @@ def transform_page_html(title="Main Page"):
                 parent_li.decompose()
             else:
                 parent_td = a.find_parent("td")
-                if parent_td and len(parent_td.get_text().strip()) < 80:
-                    parent_td.decompose()
+                if parent_td:
+                    wrapper = a.find_parent(lambda el: el.name in ["span", "figure"] and el.find_parent("td") == parent_td)
+                    if not wrapper:
+                        wrapper = a
+                    prev_s = wrapper.find_previous_sibling()
+                    if prev_s and any(arr in str(prev_s).lower() for arr in ARROW_FILENAMES):
+                        prev_s.decompose()
+                    else:
+                        next_s = wrapper.find_next_sibling()
+                        if next_s and any(arr in str(next_s).lower() for arr in ARROW_FILENAMES):
+                            next_s.decompose()
+                    wrapper.decompose()
                 else:
                     parent_fig = a.find_parent(["figure", "span"])
                     if parent_fig and ("mw-default-size" in parent_fig.get("class", []) or "mw-halign-center" in parent_fig.get("class", [])):
                         parent_fig.decompose()
-                    a.decompose()
+                    else:
+                        a.decompose()
         else:
             canonical = KNOWN_ALIASES.get(target_title.lower(), target_title) if target_title else ""
             if canonical:
@@ -909,6 +970,17 @@ def transform_page_html(title="Main Page"):
                     a["class"] = classes
                 else:
                     del a["class"]
+
+    # 9.5 Clean up orphan arrows and empty table cells in evolution tables
+    for table in soup.find_all("table"):
+        for tr in list(table.find_all("tr")):
+            tds = tr.find_all("td")
+            for i in range(1, len(tds)):
+                if not tds[i].get_text().strip() and not tds[i].find("img"):
+                    prev_td = tds[i-1]
+                    prev_imgs = prev_td.find_all("img")
+                    if prev_imgs and not prev_td.find("a") and all(any(arr in (img.get("src") or "").lower() for arr in ARROW_FILENAMES) for img in prev_imgs):
+                        prev_td.clear()
 
     # 10. Inject live search script into the MediaWiki search bar
     body = soup.find("body")
