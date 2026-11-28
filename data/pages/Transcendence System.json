@@ -1,0 +1,78 @@
+{
+  "title": "Transcendence System",
+  "page_id": "browser",
+  "namespace": 0,
+  "url": "https://dmowiki.com/Transcendence_System",
+  "text": "Transcendence System - Digimon Masters Online Wiki - DMO Wiki\nJump to content\nMain menu\nMain menu\nmove to sidebar\nhide\nNavigation\nMain page\nMercenary Digimon\nHelp the Wiki!\nRecent changes\nNew pages\nSyntax & Editing\nSearch\nSearch\nAppearance\nAppearance\nmove to sidebar\nhide\nText\nSmall\nStandard\nLarge\nThis page always uses small font size\nWidth\nStandard\nWide\nThe content is as wide as possible for your browser window.\nColor\n(beta)\nAutomatic\nLight\nDark\nThis page is always in light mode.\nCreate account\nLog in\nPersonal tools\nCreate account\nLog in\nDiscover more\nGames\nTV Guides & Reference\nCartoons\nBrowser Games\nComputer & Video Games\nCollectible Card Games\nRoleplaying Games\nGame\nContent Management\nLive Video Streaming\nToggle the table of contents\nContents\nmove to sidebar\nhide\nBeginning\n1\nDigimon Requirement\n2\nTranscendence Guide\n3\nImportant Note\n4\nExperience from Sacrificing\n5\nTranscendence Experience Formula/Info\n6\nTable of Experience from Sacrificing 5/5 Digimon\n7\nSee also\nTranscendence System\nPage\nDiscussion\nEnglish\nRead\nView source\nView history\nTools\nTools\nmove to sidebar\nhide\nActions\nRead\nView source\nView history\nGeneral\nWhat links here\nRelated changes\nSpecial pages\nPrintable version\nPermanent link\nPage information\nAdvertisements\nFrom Digimon Masters Online Wiki - DMO Wiki\nTranscendence\n(also known as 6/6) is a system to enhance the potential of your Digimon. Transcended Digimon will gain the following benefits:\nThe max possible size of the Digimon is increased from 130% to 140%.\nMax HP option becomes available for\nDigiClone\n.\nDigimon Requirement\nTo be allowed to transcend, your Digimon must meet all of the following requirements:\nBrowser\nGames\nMust be at hatch level 5 (\nVariant Digimon\nand\nSpirit Digimon\nare exception).\nMust have the size of 125% or higher.\nMust be at level 100 or higher.\nTIP : If you have a Digimon 4/5 level 100 and wish transcend, you need hatch another Digimon (same line) 5/5 and change size with Data Exchange before transcend.\nTranscendence Guide\nTranscendence Menu\nYou can access the Transcendence tab through\nDigimon Archive\n. Once you are in the menu, left-click the Digimon in your mercenary slot that you want to transcend.\nYou will be able to see the EXP gauge inside the menu once you insert the Digimon. The goal is to increase the EXP to 100%, by sacrificing other Digimon in your archive. You can sacrifice up to 10 Digimon at the same time, and the EXP given will depend on the hatch level, Digimon level, and DigiClon level of your sacrificed Digimon. The amount of EXP will be displayed when the sacrificed Digimon is selected.\nOnce you select all of your Digimon, you can choose one of two Charge options to confirm the sacrifice. 1\nTranscendence ConvertChip\nis needed for each Digimon. Meaning that if 10 Digimon is sacrificed at the same time, a total of 10\nTranscendence ConvertChip\nwill be needed.\nWhen the EXP reaches 100%, the option to transcend your Digimon will become available. You will be charged 5\nas a transcending cost.\nImportant Note\nRegular Charge\nrequires\nLow Class Transcendence ConvertChip\n.\nHyper Charge\nrequires\nMid Class Transcendence ConvertChip\n. This option gives higher EXP than the Regular Charge.\nTranscendence ConvertChip\n, both Mid and Low Class, are separated into several groups similarly to the Data items used for hatching.\nLow Class Transcendence ConvertChip\ncan be obtained through Nanomon Item Craft in Dats Center.\nMid Class Transcendence ConvertChip\ncan be obtained through Cash Shop.\nAfter transcended, the Digimon can no longer consume regular Fruit items. Instead, they will be able to consume the Transcendence-exclusive fruits:\nItem Name\nEffect\nFruit of Yggdrasil\nThe Digimon size randomly changes between 125% ~ 140%.\nFruit of Homeostasis\nThe Digimon size randomly changes between 128% ~ 140%.\nExperience from Sacrificing\n4/5 Digimon give 1/4th the experience compared to 5/5 Digimon.\n3/5 Digimon give 1/40th the experience compared to 5/5 Digimon.\nCloning does not scale with level but does scale with hatch phase, cloning 1 stat to 6/15 adds roughly 0.856% to the EXP.\nDigimon of the same species gives 3 times more experience than the different species.\n5/5 Digimon at level 1 gives 7.17% EXP.\nHyper Charge increases the experience by 60%, for example, a level 1 5/5 Digimon will give 11.47% EXP with Hyper Charge, as compared to 7.17% of Regular Charge.\nThere is a random chance to get double EXP from either Regular or Hyper Charge.\nNote:\nRaremon\nis a special Digimon line which always gives a fixed amount of EXP regardless of its clon and level.\n- 3/5 Raremon always gives 2.24% EXP with Regular Charge, or 3.58% with Hyper Charge.\n- 4/5 Raremon always gives 16.82% EXP with Regular Charge, or 26.91% with Hyper Charge.\n- 5/5 Raremon always gives 44.85% EXP with Regular Charge, or 71.76% with Hyper Charge.\nBrowser\nGames\nTranscendence Experience Formula/Info\nFormula: (Clone + Level + 250) * Hatch Phase * Data Type / 1400=Transcendence Percent\nFor the formula the game rounds down if 1/1000th is below 5 and rounds up if above 5 (For example lv75 5/5 would give 9.285714286%, however the game rounds up to 9.29%)\nPer clone: 5\nPer level: 1\nBase: 250\nData Type: 1 for Low, 1.6 for Mid\nTotal experience required: 140,000\nHatch Phase\nDifferent Species\nSame Species\nLv3\n1\n3\nLv4\n10\n30\nLv5\n40\n120\nTable of Experience from Sacrificing 5/5 Digimon\nClone 0\nClone 6\nClone 12\nClone 18\nClone 24\nClone 30\nClone 36\nClone 42\nClone 48\nClone 54\nClone 60\nLv1\n7.17\n8.03\n8.89\n9.74\n10.6\n11.46\n12.31\n13.17\n14.03\n14.89\n15.74\nLv10\n7.43\n8.29\n9.14\n10\n10.86\n11.71\n12.57\n13.43\n14.29\n15.14\n16\nLv20\n7.71\n8.57\n9.43\n10.29\n11.14\n12\n12.86\n13.71\n14.57\n15.43\n16.29\nLv30\n8\n8.86\n9.71\n10.57\n11.43\n12.29\n13.14\n14\n14.86\n15.71\n16.57\nLv40\n8.29\n9.14\n10\n10.86\n11.71\n12.57\n13.43\n14.29\n15.14\n16\n16.86\nLv50\n8.57\n9.43\n10.29\n11.14\n12\n12.86\n13.71\n14.57\n15.43\n16.29\n17.14\nLv60\n8.86\n9.71\n10.57\n11.43\n12.29\n13.14\n14\n14.86\n15.71\n16.57\n17.43\nLv70\n9.14\n10\n10.86\n11.71\n12.57\n13.43\n14.29\n15.14\n16\n16.86\n17.71\nLv80\n9.43\n10.29\n11.14\n12\n12.86\n13.71\n14.57\n15.43\n16.29\n17.14\n18\nLv90\n9.71\n10.57\n11.43\n12.29\n13.14\n14\n14.86\n15.71\n16.57\n17.43\n18.29\nLv99\n9.97\n10.83\n11.69\n12.54\n13.4\n14.26\n15.11\n15.97\n16.83\n17.68\n18.54\nLv100\n10\n10.86\n11.71\n12.57\n13.43\n14.29\n15.14\n16\n16.86\n17.71\n18.57\nLv110\n10.29\n11.14\n12\n12.86\n13.71\n14.57\n15.43\n16.29\n17.14\n18\n18.86\nLv120\n10.57\n11.43\n12.29\n13.14\n14\n14.86\n15.71\n16.57\n17.43\n18.29\n19.14\nSee also\nDividing Raremon Digimon\nRetrieved from \"\nhttps://dmowiki.com/index.php?title=Transcendence_System&oldid=69760\n\"\nThis page was last edited on 20 October 2020, at 11:51.\nPrivacy policy\nAbout Digimon Masters Online Wiki - DMO Wiki\nDisclaimers\nDiscover more\nOnline Communities\nMassively Multiplayer Games\nAnime & Manga",
+  "categories": [],
+  "links": [
+    {
+      "title": "DigiClone",
+      "url": "https://dmowiki.com/DigiClone"
+    },
+    {
+      "title": "Variant",
+      "url": "https://dmowiki.com/Variant"
+    },
+    {
+      "title": "Spirit System",
+      "url": "https://dmowiki.com/Spirit_System"
+    },
+    {
+      "title": "Currency",
+      "url": "https://dmowiki.com/Currency"
+    },
+    {
+      "title": "Raremon",
+      "url": "https://dmowiki.com/Raremon"
+    },
+    {
+      "title": "Raremon (Champion)",
+      "url": "https://dmowiki.com/Raremon_(Champion)"
+    },
+    {
+      "title": "Dividing Raremon Digimon",
+      "url": "https://dmowiki.com/Dividing_Raremon_Digimon"
+    }
+  ],
+  "external_links": [
+    "https://dmowiki.com/index.php?title=Transcendence_System&oldid=69760"
+  ],
+  "images": [
+    {
+      "name": "TranscendenceMenu.png",
+      "url": "/images/8/8c/TranscendenceMenu.png",
+      "local_file": null
+    },
+    {
+      "name": "Currency Tera.png",
+      "url": "/images/d/d9/Currency_Tera.png",
+      "local_file": null
+    },
+    {
+      "name": "TranscendenceConvertChip.png",
+      "url": "/images/9/9a/TranscendenceConvertChip.png",
+      "local_file": null
+    },
+    {
+      "name": "YggdrasilFruit.png",
+      "url": "/images/4/4a/YggdrasilFruit.png",
+      "local_file": null
+    },
+    {
+      "name": "Fruit of Homeostasis.png",
+      "url": "/images/2/28/Fruit_of_Homeostasis.png",
+      "local_file": null
+    },
+    {
+      "name": "Info.png",
+      "url": "/images/b/b3/Info.png",
+      "local_file": null
+    },
+    {
+      "name": "Raremon Icon.png",
+      "url": "/images/e/e6/Raremon_Icon.png",
+      "local_file": null
+    }
+  ]
+}

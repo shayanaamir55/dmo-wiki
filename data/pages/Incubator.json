@@ -1,0 +1,73 @@
+{
+  "title": "Incubator",
+  "page_id": "browser",
+  "namespace": 0,
+  "url": "https://dmowiki.com/Incubator",
+  "text": "Incubator - Digimon Masters Online Wiki - DMO Wiki\nJump to content\nMain menu\nMain menu\nmove to sidebar\nhide\nNavigation\nMain page\nMercenary Digimon\nHelp the Wiki!\nRecent changes\nNew pages\nSyntax & Editing\nSearch\nSearch\nAppearance\nAppearance\nmove to sidebar\nhide\nText\nSmall\nStandard\nLarge\nThis page always uses small font size\nWidth\nStandard\nWide\nThe content is as wide as possible for your browser window.\nColor\n(beta)\nAutomatic\nLight\nDark\nThis page is always in light mode.\nCreate account\nLog in\nPersonal tools\nCreate account\nLog in\nDiscover more\nCartoons\nCollectible Card Games\nComputer & Video Games\nContent Management\nMassively Multiplayer Games\nOnline Communities\nLive Video Streaming\nGames\nGame\nRoleplaying Games\nIncubator\nPage\nDiscussion\nEnglish\nRead\nView source\nView history\nTools\nTools\nmove to sidebar\nhide\nActions\nRead\nView source\nView history\nGeneral\nWhat links here\nRelated changes\nSpecial pages\nPrintable version\nPermanent link\nPage information\nAdvertisements\nFrom Digimon Masters Online Wiki - DMO Wiki\nIncubator\nType\nHatch Digimon\nAreas\nDATS Center\nYokohoma Village\nOil Refinery-2\nOil Refinery-3\nSnowstorm Village\nVillage of Beginnings\nThe\nIncubator\nis used to hatch\nMercenary Digimon\neggs. A Digi-Egg is inserted, followed by the corresponding DATA. There are five levels an egg can reach, but the minimum required is three (3/5). A regular Digi-egg has a chance of breaking and the DATA being lost for every level, minus special\nReinforced\neggs, but only to the level stated in the egg's item page (3/5, 4/5, etc).\nCartoons\nCertain items, such as\nHatch Backups\ncan be used to recover the egg if an insertion fails.\nReal World: Yokohama Area\nYokohama Village\nLocation(s):\nLocation 1\n“\nThis is Incubator which undertakes Mercenary Creation.\n”\nNPC description:\nIncubator <Tutorial Hatch>\nService(s) provided:\nCreate Mercenary\nMisc. Info:\nIt will only appear for the quest '\nLet's hatch a Digimon\n', then disappear after completing it.\nLocation 2\n“\nThis is an incubator for Mercenary DigiEgg hatching\n”\nNPC description:\nIncubator <Hatch Digimon>\nService(s) provided:\nCreate Mercenary\nQuest(s) from other NPCs that end with it:\nHatching of Mercenary Digimon...\nReal World: DATS Center\nLocation(s):\n“\nThis is an incubator for Mercenary DigiEgg hatching.\n”\nNPC description:\nIncubator <Hatch Digimon>\nService(s) provided:\nCreate Mercenary\nRetrieved from \"\nhttps://dmowiki.com/index.php?title=Incubator&oldid=27189\n\"\nCategory\n:\nNPCs\nThis page was last edited on 9 June 2016, at 11:54.\nPrivacy policy\nAbout Digimon Masters Online Wiki - DMO Wiki\nDisclaimers\nDiscover more\nTV Guides & Reference\nBrowser Games\nAnime & Manga",
+  "categories": [
+    "Category",
+    "NPCs"
+  ],
+  "links": [
+    {
+      "title": "DATS Center",
+      "url": "https://dmowiki.com/DATS_Center"
+    },
+    {
+      "title": "Yokohoma Village",
+      "url": "https://dmowiki.com/Yokohoma_Village"
+    },
+    {
+      "title": "Oil Refinery-2",
+      "url": "https://dmowiki.com/Oil_Refinery-2"
+    },
+    {
+      "title": "Oil Refinery-3",
+      "url": "https://dmowiki.com/Oil_Refinery-3"
+    },
+    {
+      "title": "Snowstorm Village",
+      "url": "https://dmowiki.com/Snowstorm_Village"
+    },
+    {
+      "title": "Village of Beginnings",
+      "url": "https://dmowiki.com/Village_of_Beginnings"
+    },
+    {
+      "title": "Mercenary Digimon",
+      "url": "https://dmowiki.com/Mercenary_Digimon"
+    },
+    {
+      "title": "Hatch Backup",
+      "url": "https://dmowiki.com/Hatch_Backup"
+    },
+    {
+      "title": "Let's hatch a Digimon",
+      "url": "https://dmowiki.com/Let%27s_hatch_a_Digimon"
+    },
+    {
+      "title": "Hatching of Mercenary Digimon...",
+      "url": "https://dmowiki.com/Hatching_of_Mercenary_Digimon..."
+    }
+  ],
+  "external_links": [
+    "https://dmowiki.com/index.php?title=Incubator&oldid=27189"
+  ],
+  "images": [
+    {
+      "name": "250px-Incubator.png",
+      "url": "/images/thumb/c/c7/Incubator.png/250px-Incubator.png",
+      "local_file": null
+    },
+    {
+      "name": "Incubator (NPC) Yokohama Village.png",
+      "url": "/images/1/16/Incubator_%28NPC%29_Yokohama_Village.png",
+      "local_file": null
+    },
+    {
+      "name": "Incubator (NPC) DATS Center.png",
+      "url": "/images/5/50/Incubator_%28NPC%29_DATS_Center.png",
+      "local_file": null
+    }
+  ]
+}

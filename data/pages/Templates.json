@@ -1,0 +1,437 @@
+{
+  "title": "Templates",
+  "page_id": "browser",
+  "namespace": 0,
+  "url": "https://dmowiki.com/Templates",
+  "text": "Templates - Digimon Masters Online Wiki - DMO Wiki\nJump to content\nMain menu\nMain menu\nmove to sidebar\nhide\nNavigation\nMain page\nMercenary Digimon\nHelp the Wiki!\nRecent changes\nNew pages\nSyntax & Editing\nSearch\nSearch\nAppearance\nAppearance\nmove to sidebar\nhide\nText\nSmall\nStandard\nLarge\nThis page always uses small font size\nWidth\nStandard\nWide\nThe content is as wide as possible for your browser window.\nColor\n(beta)\nAutomatic\nLight\nDark\nThis page is always in light mode.\nCreate account\nLog in\nPersonal tools\nCreate account\nLog in\nDiscover more\nMassively Multiplayer Games\nOnline Communities\nCartoons\nRoleplaying Games\nCollectible Card Games\nGame\nTV Guides & Reference\nComputer & Video Games\nGames\nBrowser Games\nTemplates\nPage\nDiscussion\nEnglish\nRead\nView source\nView history\nTools\nTools\nmove to sidebar\nhide\nActions\nRead\nView source\nView history\nGeneral\nWhat links here\nRelated changes\nSpecial pages\nPrintable version\nPermanent link\nPage information\nAdvertisements\nFrom Digimon Masters Online Wiki - DMO Wiki\nTemplates\nThis page is a central reference for major Templates used on this wiki for creating new pages and entries.\nDigimon Infobox Template\nThis template will pull the image based on the page name.\nTemplates\n(スティングモン)\n›\nFile:Templates.png\nForm:\nChampion\nAttribute:\nVirus\nElemental Attribute:\nPitch Black\nAttacker Type:\nType:\nInsect Digimon\nFamilies:\nNightmare Soldiers\nWind Guardians\nJungle Troopers\nDigivolved from:\nWormmon\nDigivolves to:\nJewelBeemon\nLocation:\nWilderness Area\nDark Tower Wasteland\nCan be\nridden\nNo\nCan be\nhatched\nNo\nAvailable:\nYes\n{{Digimon Infobox\n|katakana=スティングモン\n|japname=\n|hkname=\n|form=Champion\n|attribute=Virus\n|family=Nightmare Soldiers\n|family2=Wind Guardians\n|family3=Jungle Troopers\n|naturalattribute=Pitch Black\n|atttype=QA\n|type=Insect\n|from=Wormmon\n|to=JewelBeemon\n|riding=No\n|location=Wilderness Area\n|location2=Dark Tower Wasteland\n}}\nDigivolves Template\nBetamon line\n→\nLv. 11\n→\nLv. 25\n→\nLv. 41\n→\nLv. 65\n(with\nGiga Scale\n)\n→\nLv. 70\n(with\nReturn of Nothingness\n)\n↳\n→\nLv. 65\n(with\nX-Antibody Factor-GigaSeadramon\n)\nRenamon line\n'''Betamon line'''\n{{Digivolve Betamon}}\n\n'''Renamon line'''\n{{Digivolve Renamon}}\nDefault Stats Template\nNote:\nStatistics taken from a lv?\nDigimon Stats\nBase\nValue\nHealth Points\n?\nInfo needed\nDigi-Soul\n?\nInfo needed\nAttack\n?\n?\nInfo needed\nAttack Speed\n?\n?\nCritical Hit\n?%\nInfo needed\nHit Rate\n0%\nDefense\n?\nInfo needed\nEvade\n?%\nBase Value = Official stats at 100% size and level 1\n{{note|Statistics taken from a lv?}}\n\n{{stats|hp=?|ds=?|at={{kdmo}}?<br />{{gdmo}}?|as={{kdmo}}?<br />{{gdmo}}?|ct=?%|ht=0%|de=?|ev=?%}}\nAttacks Template\nPower Paw\nWind attribute\n6 seconds cooldown\n12 DS consumed\nLearned at Lv. 11\nDiamond Storm\nIce attribute\n9 seconds cooldown\n33 DS consumed\nLearned at Lv. 16\nAttack\nAtk Lv. 1\nAtk Lv. 2\nAtk Lv. 3\nAtk Lv. 4\nAtk Lv. 5\nAtk Lv. 6\nAtk Lv. 7\nAtk Lv. 8\nPower Paw\n111\n117\n123\n129\n135\n141\n147\n153\nDiamond Storm\n208\n216\n224\n232\n240\n248\n256\n264\n{{Digimon Attacks\n|attack1= \tPower Paw\n|attribute1= \tWind\n|cooldown1= \t6\n|atk1ds= \t12\n|attack2= \tDiamond Storm\n|attribute2= \tIce\n|cooldown2= \t9\n|atk2ds= \t33\n|atk1lv1= \t111\n|atk1lv2= \t117\n|atk1lv3= \t123\n|atk1lv4= \t129\n|atk1lv5= \t135\n|atk1lv6= \t141\n|atk1lv7= \t147\n|atk1lv8= \t153\n|atk2lv1= \t208\n|atk2lv2= \t216\n|atk2lv3= \t224\n|atk2lv4= \t232\n|atk2lv5= \t240\n|atk2lv6= \t248\n|atk2lv7= \t256\n|atk2lv8= \t264\n\n}}\nItem Template\nEquipment Template\nDrop Location Template\nDigimon\nWhere found\nLevels\nRenamon\nWood Bench Trail\nLevels: 14\nRenamon\nSmall Forest Trail\nLevels: 14\nRenamon\nWestern Village\nLevels: 17\nRenamon\nWestern Area: Outskirts\nLevels: 17\nRenamon\nWestern Area: East\nLevels: 19\nRenamon\nWilderness Area\nLevels: 24\n{{Locations\n|digi1=Renamon\n|loc1=Wood Bench Trail\n|levels1=14\n\n|digi2=Renamon\n|loc2=Small Forest Trail\n|levels2=14\n\n|digi3=Renamon\n|loc3=Western Village\n|levels3=17\n\n|digi4=Renamon\n|loc4=Western Area: Outskirts\n|levels4=17\n\n|digi5=Renamon\n|loc5=Western Area: East\n|levels5=19\n\n|digi6=Renamon\n|loc6=Wilderness Area\n|levels6=24\n}}\nWild Digimon Template\nLeomon\nHP:\n930\nLevel(s):\n14-16\n(Leader)\nHP:\n1116\nLevel(s):\n15-17\n(Variation)\nHP:\n930\nLevel(s):\n15-17\n{{Wild\n|name=Leomon\n|levels=14-16\n|element=Fire\n|attr=Vaccine\n|hp=930\n|leadertype=aggressive\n|leaderhp=1116\n|leaderlevels=15-17\n|vhp=930\n|vlevels=15-17\n}}\nRetrieved from \"\nhttps://dmowiki.com/index.php?title=Templates&oldid=75377\n\"\nCategories\n:\nPages with broken file links\nMissing Digimon image\nChampion\nVirus Attribute\nPitch Black Attribute\nQuick Attacker\nInsect Type\nNightmare Soldiers\nWind Guardians\nJungle Troopers\nDigimon\nThis page was last edited on 21 April 2022, at 19:18.\nPrivacy policy\nAbout Digimon Masters Online Wiki - DMO Wiki\nDisclaimers",
+  "categories": [
+    "Categories",
+    "Pages with broken file links",
+    "Missing Digimon image",
+    "Champion",
+    "Virus Attribute",
+    "Pitch Black Attribute",
+    "Quick Attacker",
+    "Insect Type",
+    "Nightmare Soldiers",
+    "Wind Guardians",
+    "Jungle Troopers",
+    "Digimon"
+  ],
+  "links": [
+    {
+      "title": "Digimon Attributes",
+      "url": "https://dmowiki.com/Digimon_Attributes"
+    },
+    {
+      "title": "Elemental Attributes",
+      "url": "https://dmowiki.com/Elemental_Attributes"
+    },
+    {
+      "title": "Attacker Type",
+      "url": "https://dmowiki.com/Attacker_Type"
+    },
+    {
+      "title": "Families",
+      "url": "https://dmowiki.com/Families"
+    },
+    {
+      "title": "Wormmon",
+      "url": "https://dmowiki.com/Wormmon"
+    },
+    {
+      "title": "JewelBeemon",
+      "url": "https://dmowiki.com/JewelBeemon"
+    },
+    {
+      "title": "Wilderness Area",
+      "url": "https://dmowiki.com/Wilderness_Area"
+    },
+    {
+      "title": "Dark Tower Wasteland",
+      "url": "https://dmowiki.com/Dark_Tower_Wasteland"
+    },
+    {
+      "title": "Riding Mode",
+      "url": "https://dmowiki.com/Riding_Mode"
+    },
+    {
+      "title": "Hatching",
+      "url": "https://dmowiki.com/Hatching"
+    },
+    {
+      "title": "Betamon",
+      "url": "https://dmowiki.com/Betamon"
+    },
+    {
+      "title": "Seadramon",
+      "url": "https://dmowiki.com/Seadramon"
+    },
+    {
+      "title": "MegaSeadramon",
+      "url": "https://dmowiki.com/MegaSeadramon"
+    },
+    {
+      "title": "MetalSeadramon",
+      "url": "https://dmowiki.com/MetalSeadramon"
+    },
+    {
+      "title": "GigaSeadramon",
+      "url": "https://dmowiki.com/GigaSeadramon"
+    },
+    {
+      "title": "Burst Mode",
+      "url": "https://dmowiki.com/Burst_Mode"
+    },
+    {
+      "title": "Apocalymon",
+      "url": "https://dmowiki.com/Apocalymon"
+    },
+    {
+      "title": "GigaSeadramon X",
+      "url": "https://dmowiki.com/GigaSeadramon_X"
+    },
+    {
+      "title": "X-Antibody System",
+      "url": "https://dmowiki.com/X-Antibody_System#Items"
+    },
+    {
+      "title": "Renamon",
+      "url": "https://dmowiki.com/Renamon"
+    },
+    {
+      "title": "Kyuubimon",
+      "url": "https://dmowiki.com/Kyuubimon"
+    },
+    {
+      "title": "Taomon",
+      "url": "https://dmowiki.com/Taomon"
+    },
+    {
+      "title": "Sakuyamon",
+      "url": "https://dmowiki.com/Sakuyamon"
+    },
+    {
+      "title": "Kuzuhamon",
+      "url": "https://dmowiki.com/Kuzuhamon"
+    },
+    {
+      "title": "Kuzuhamon - Miko Mode",
+      "url": "https://dmowiki.com/Kuzuhamon_-_Miko_Mode"
+    },
+    {
+      "title": "Sakuyamon (Awaken)",
+      "url": "https://dmowiki.com/Sakuyamon_(Awaken)"
+    },
+    {
+      "title": "Templates",
+      "url": "https://dmowiki.com/Templates"
+    },
+    {
+      "title": "Wood Bench Trail",
+      "url": "https://dmowiki.com/Wood_Bench_Trail"
+    },
+    {
+      "title": "Small Forest Trail",
+      "url": "https://dmowiki.com/Small_Forest_Trail"
+    },
+    {
+      "title": "Western Village",
+      "url": "https://dmowiki.com/Western_Village"
+    },
+    {
+      "title": "Leomon",
+      "url": "https://dmowiki.com/Leomon"
+    }
+  ],
+  "external_links": [
+    "https://dmowiki.com/index.php?title=Templates&oldid=75377"
+  ],
+  "images": [
+    {
+      "name": "Virus: strong against Data - weak against Vaccine",
+      "url": "/images/1/1d/Virus.png",
+      "local_file": null
+    },
+    {
+      "name": "Pitch Black: is strong against Thunder (× 25) - weak against Light (× -25) - somewhat strong against Pitch Black (× 10)",
+      "url": "/images/1/10/Pitch_Black.png",
+      "local_file": null
+    },
+    {
+      "name": "Quick Attacker",
+      "url": "/images/thumb/f/ff/Quick_Attacker.png/77px-Quick_Attacker.png",
+      "local_file": null
+    },
+    {
+      "name": "Nightmare Soldiers Icon.png",
+      "url": "/images/2/2b/Nightmare_Soldiers_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "Wind Guardians Icon.png",
+      "url": "/images/1/11/Wind_Guardians_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "Jungle Troopers Icon.png",
+      "url": "/images/b/b7/Jungle_Troopers_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "Betamon Icon.png",
+      "url": "/images/5/5d/Betamon_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "Seadramon Icon.png",
+      "url": "/images/c/c6/Seadramon_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "MegaSeadramon Icon.png",
+      "url": "/images/a/a8/MegaSeadramon_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "MetalSeadramon Icon.png",
+      "url": "/images/3/37/MetalSeadramon_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "GigaSeadramon Icon.png",
+      "url": "/images/f/f7/GigaSeadramon_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "This is a Burst Mode form, rather than a Side Mega form",
+      "url": "/images/0/0f/Burst_Mode.png",
+      "local_file": null
+    },
+    {
+      "name": "Giga Scale.png",
+      "url": "/images/e/e2/Giga_Scale.png",
+      "local_file": null
+    },
+    {
+      "name": "Apocalymon Icon.png",
+      "url": "/images/a/a0/Apocalymon_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "This is a Burst Mode form, rather than a Side Mega form",
+      "url": "/images/0/0f/Burst_Mode.png",
+      "local_file": null
+    },
+    {
+      "name": "Return of Nothingness.png",
+      "url": "/images/8/8f/Return_of_Nothingness.png",
+      "local_file": null
+    },
+    {
+      "name": "GigaSeadramon X Icon.png",
+      "url": "/images/4/44/GigaSeadramon_X_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "link={{{X-Antibody System}}}",
+      "url": "/images/c/cc/X-Antibody_Factor-GigaSeadramon.png",
+      "local_file": null
+    },
+    {
+      "name": "Renamon Icon.png",
+      "url": "/images/4/48/Renamon_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "8594.png",
+      "url": "/images/7/78/8594.png",
+      "local_file": null
+    },
+    {
+      "name": "Kyuubimon Icon.png",
+      "url": "/images/a/a9/Kyuubimon_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "8594.png",
+      "url": "/images/7/78/8594.png",
+      "local_file": null
+    },
+    {
+      "name": "Taomon Icon.png",
+      "url": "/images/b/b1/Taomon_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "8594.png",
+      "url": "/images/7/78/8594.png",
+      "local_file": null
+    },
+    {
+      "name": "Sakuyamon Icon.png",
+      "url": "/images/9/94/Sakuyamon_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "8594.png",
+      "url": "/images/7/78/8594.png",
+      "local_file": null
+    },
+    {
+      "name": "Kuzuhamon Icon.png",
+      "url": "/images/e/ea/Kuzuhamon_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "8594.png",
+      "url": "/images/7/78/8594.png",
+      "local_file": null
+    },
+    {
+      "name": "Kuzuhamon - Miko Mode Icon.png",
+      "url": "/images/d/d4/Kuzuhamon_-_Miko_Mode_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "8595.png",
+      "url": "/images/3/30/8595.png",
+      "local_file": null
+    },
+    {
+      "name": "Sakuyamon (Awaken) Icon.png",
+      "url": "/images/f/fa/Sakuyamon_%28Awaken%29_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "Exclamation Mark.png",
+      "url": "/images/5/53/Exclamation_Mark.png",
+      "local_file": null
+    },
+    {
+      "name": "Digimon Status.png",
+      "url": "/images/7/76/Digimon_Status.png",
+      "local_file": null
+    },
+    {
+      "name": "DGStats.png",
+      "url": "/images/9/93/DGStats.png",
+      "local_file": null
+    },
+    {
+      "name": "HP.png",
+      "url": "/images/f/f5/HP.png",
+      "local_file": null
+    },
+    {
+      "name": "DS.png",
+      "url": "/images/3/37/DS.png",
+      "local_file": null
+    },
+    {
+      "name": "AT.png",
+      "url": "/images/6/6a/AT.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - Korean Servers!",
+      "url": "/images/d/d4/KDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "AS.png",
+      "url": "/images/f/fa/AS.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - Korean Servers!",
+      "url": "/images/d/d4/KDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "CT.png",
+      "url": "/images/e/eb/CT.png",
+      "local_file": null
+    },
+    {
+      "name": "HT.png",
+      "url": "/images/e/ea/HT.png",
+      "local_file": null
+    },
+    {
+      "name": "DE.png",
+      "url": "/images/b/b3/DE.png",
+      "local_file": null
+    },
+    {
+      "name": "EV.png",
+      "url": "/images/2/2b/EV.png",
+      "local_file": null
+    },
+    {
+      "name": "Skill Status.png",
+      "url": "/images/0/0a/Skill_Status.png",
+      "local_file": null
+    },
+    {
+      "name": "Wind",
+      "url": "/images/b/bf/Wind.png",
+      "local_file": null
+    },
+    {
+      "name": "Ice",
+      "url": "/images/7/77/Ice.png",
+      "local_file": null
+    },
+    {
+      "name": "Power Paw.png",
+      "url": "/images/c/cb/Power_Paw.png",
+      "local_file": null
+    },
+    {
+      "name": "Diamond Storm.png",
+      "url": "/images/a/a7/Diamond_Storm.png",
+      "local_file": null
+    },
+    {
+      "name": "Leomon Search Icon.png",
+      "url": "/images/9/93/Leomon_Search_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "Non-aggressive monsters do not attack you first",
+      "url": "/images/1/12/Defensive.png",
+      "local_file": null
+    },
+    {
+      "name": "Vaccine: Strong against Virus - weak against Data",
+      "url": "/images/8/81/Vaccine.png",
+      "local_file": null
+    },
+    {
+      "name": "Fire: is strong against Ice (× 25) - weak against Water (× -25) - somewhat strong against Fire (× 10)",
+      "url": "/images/3/30/Fire.png",
+      "local_file": null
+    },
+    {
+      "name": "Aggressive monsters attack you first.",
+      "url": "/images/5/5c/Aggressive.png",
+      "local_file": null
+    },
+    {
+      "name": "Non-aggressive monsters do not attack you first",
+      "url": "/images/1/12/Defensive.png",
+      "local_file": null
+    }
+  ]
+}

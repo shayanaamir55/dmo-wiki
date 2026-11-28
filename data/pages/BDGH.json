@@ -1,0 +1,381 @@
+{
+  "title": "BDGH",
+  "page_id": "browser",
+  "namespace": 0,
+  "url": "https://dmowiki.com/BDGH",
+  "text": "Trace of Black Steel (Hard Mode) - Digimon Masters Online Wiki - DMO Wiki\nJump to content\nMain menu\nMain menu\nmove to sidebar\nhide\nNavigation\nMain page\nMercenary Digimon\nHelp the Wiki!\nRecent changes\nNew pages\nSyntax & Editing\nSearch\nSearch\nAppearance\nAppearance\nmove to sidebar\nhide\nText\nSmall\nStandard\nLarge\nThis page always uses small font size\nWidth\nStandard\nWide\nThe content is as wide as possible for your browser window.\nColor\n(beta)\nAutomatic\nLight\nDark\nThis page is always in light mode.\nCreate account\nLog in\nPersonal tools\nCreate account\nLog in\nDiscover more\nMassively Multiplayer Games\nContent Management\nCollectible Card Games\nGames\nTV Guides & Reference\nCartoons\nGame\nComputer & Video Games\nLive Video Streaming\nAnime & Manga\nToggle the table of contents\nContents\nmove to sidebar\nhide\nBeginning\n1\nRaids\n2\nBaihumon's skills\n3\nPartial rush guide\n4\nOther info\n5\nDrop\nToggle Drop subsection\n5.1\nChest of Trace [Hard]- Exterior Zone\n5.2\nChest of Trace [Hard]- Interior Zone\n5.3\nChest of Trace [Hard]- Central Zone\n6\nLoading Screen\nTrace of Black Steel (Hard Mode)\nPage\nDiscussion\nEnglish\nRead\nView source\nView history\nTools\nTools\nmove to sidebar\nhide\nActions\nRead\nView source\nView history\nGeneral\nWhat links here\nRelated changes\nSpecial pages\nPrintable version\nPermanent link\nPage information\nAdvertisements\nFrom Digimon Masters Online Wiki - DMO Wiki\n(Redirected from\nBDGH\n)\nBaihumon among Four holy beasts is in this site.\nThis dungeon is available at tamer level 80.\n1\nPass [Trace of Black Steel (Hard)]\nis required to enter the dungeon.\n3\nPass [Trace of Black Steel]\ncan be obtained from a daily quest given by Renamon in D-Terminal. The quest requirement is to collect 30x\nEnergy of Steel\nfrom every Digimon in\nServer Continent Desert\nand\nServer Continent Canyon\n.\nRaids\nNote:\nAll 3 bosses and the dungeon itself function exactly the same way as the normal mode. The only differences are the amount of HP and the damage dealt by the boss.\nSinduramon\nHP:\n7,130,000\nLevel(s):\n120\nBlossomon\nHP:\n12,600,000\nLevel(s):\n120\nBaihumon\nHP:\n21,520,000\nLevel(s):\n120\nBaihumon's skills\n\"Roar! You are impotentness under my power!\" - 4,500 damage before 50%, 6000 damage after 50%, gives a claw buff that decreases damage by 3,500, gives Metallic Poison that does dot damage, each level after 1 increases damage taken.\n\"Stop distracting!\" - Targets one digimon with a poison pool, not sure of exact damage but with claw buff it does 1 damage so it does no more than 3,500 damage\n\"You are not enough to be my opponent!\"\n\"Let's see can you take this!\" - 15,000 before 50%, 18,000 after 50%, does damage to anyone in the circle\n\"You are not enough to be my opponent!\" - 45,000, damage is divided by how many digimon are in the circle\nPartial rush guide\nKill Skill and Attack towers, as they're being killed, activate a 60s defense or attack skill to keep track of their timers, roughly 30s after being killed they'll respawn, roughly 65s after being killed they'll buff Baihumon, make sure to either kill these two towers or Baihumon before the 65s are up.\nAs two people are heading to kill the towers the tank should drag Bauhimon between attack and skill towers, other hitter should also follow the tank.\nAs soon as towers are dead and the tank brought Baihumon between the towers make sure everyone stacks:\nRush to no lower than 76% HP, wait for \"Stop Distracting\"\nRush to no lower than 66% HP, wait for \"You are not enough to be my opponent!\"\nRush to no lower than 56% HP, wait for \"Let's see can you take this!\"\nRush to no lower than 46% HP, make sure to split up before \"Let's see can you take this!\" animation ends, you have roughly 8 seconds after the animation starts, you need to make sure you get Baihumon's HP below 50% before the animation ends or else you'll get hit with \"Roar! You are impotentness under my power!\" and may end up getting Metallic Poison Lv2.\nStack right after the animation ends, wait for \"You are not enough to be my opponent!\"\nGet Baihumon's HP to no lower than 41%, wait for \"Stop Distracting\"\nRush to 0%\nIf your party is doing less than 360k total or take too long to split up/stack you will need to kill towers towers a second time, likely around the 50% mark.\nIf anyone in the party is using skills that ASB you will need to stop hitting Baihumon earlier than said percentage as ASB skill damage will mess with what percentage the raid's actual HP is, I would suggest stopping roughly 3-5% higher than what I suggested above and lower Baihumon's HP down with normal hits to the suggested percentage.\nSuggested HP: 30,000-35,000, should be doable with 20,000-25000 but will definitely start being risky after dot damage is taken into account, you will likely need to use a bare minimum of 3x 5,000 HP healing items or equivalent (Unless you're far above the suggested HP), not including how much dot damage you receive (60s battle should be around 13.5k), that may require another 3 throughout the entire raid, although healing skills can easily reduce the amount used\nSuggested DPS: At least 90,000, may be able to get away with less, but may have issues during the last 45%.\nOther info\nKiwimon require 3,000-3,500 DE and high BL or just high EV to tank, attribute has an affect on how much damage they do and whether or not they hit through EV, make sure the person tanking kiwimon grabs aggro of Kiwimon by going into the room further than anyone else.\nTowers activate as soon as you grab their aggro, you'll need to kill them within 30s or else they will buff Baihumon, however usually only the defense tower will aggro when you enter the room, make sure not to enter the room until everyone is ready.\nDrop\nChest of Trace [Hard]- Exterior Zone\n8\nDigiSoul Food HP: B (HP +7500)\n8\nDigiSoul Food DS: B (DS +7500)\n8\nDigiSoul Food ALL: B (HP +4000 / DS +4000)\n2\nGrace of Challenge [AT] +50% (2 Hours)\n2\nGrace of Challenge [HP Max] +50% (2 Hours)\n2\nGrace of Challenge [DS Max] +50% (2 Hours)\n2\nGrace of Challenge [EXP] +1000% (2 Hours)\n2\nGrace of Challenge [Skill Damage] +100% (1 Minute)\n2\nGrace of Challenge [Critical Damage] +100% (1 Minute)\n2\nGrace of Challenge [MS] +35% (1 Minute)\n1\nChipset Box [DS] R10\n1\nChipset Box [DE] R10\n1\nBaihumon's Flawless Ornament (30 Days)\n1\nBaihumon's Flawless Cape (30 Days)\n1\nSealed Aural Earring of Baihumon\nChest of Trace [Hard]- Interior Zone\n11\nDigiSoul Food HP: B (HP +7500)\n11\nDigiSoul Food DS: B (DS +7500)\n11\nDigiSoul Food ALL: B (HP +4000 / DS +4000)\n2\nGrace of Challenge [AT] +50% (2 Hours)\n2\nGrace of Challenge [HP Max] +50% (2 Hours)\n2\nGrace of Challenge [DS Max] +50% (2 Hours)\n2\nGrace of Challenge [EXP] +1000% (2 Hours)\n2\nGrace of Challenge [Skill Damage] +100% (1 Minute)\n2\nGrace of Challenge [Critical Damage] +100% (1 Minute)\n2\nGrace of Challenge [MS] +35% (1 Minute)\n1\nChipset Box [EV] R10\n1\nChipset Box [HT] R10\n1\nChipset Box [CT] R10\n1\nBaihumon's Flawless Hooded Shirt (30 Days)\n1\nBaihumon's Flawless Short Pants (30 Days)\n1\nSealed Aural Earring of Baihumon\nChest of Trace [Hard]- Central Zone\n15\nDigiSoul Food HP: B (HP +7500)\n15\nDigiSoul Food DS: B (DS +7500)\n15\nDigiSoul Food ALL: B (HP +4000 / DS +4000)\n2\nGrace of Challenge [AT] +50% (2 Hours)\n2\nGrace of Challenge [HP Max] +50% (2 Hours)\n2\nGrace of Challenge [DS Max] +50% (2 Hours)\n2\nGrace of Challenge [EXP] +1000% (2 Hours)\n2\nGrace of Challenge [Skill Damage] +100% (1 Minute)\n2\nGrace of Challenge [Critical Damage] +100% (1 Minute)\n2\nGrace of Challenge [MS] +35% (1 Minute)\n1\nChipset Box [HP] R10\n1\nChipset Box [AT] R10\n1\nBaihumon's Flawless Gloves (30 Days)\n1\nSealed Aural Earring of Baihumon\n300\nBaihumon Seal (HT +500)\n1-3\nFlawless Crystal of Trace\nLoading Screen\nRetrieved from \"\nhttps://dmowiki.com/index.php?title=Trace_of_Black_Steel_(Hard_Mode)&oldid=76029\n\"\nCategory\n:\nMaps\nThis page was last edited on 15 June 2022, at 19:34.\nPrivacy policy\nAbout Digimon Masters Online Wiki - DMO Wiki\nDisclaimers",
+  "categories": [
+    "Category",
+    "Maps"
+  ],
+  "links": [
+    {
+      "title": "BDGH",
+      "url": "https://dmowiki.com/index.php?title=BDGH&redirect=no"
+    },
+    {
+      "title": "Server Continent Desert",
+      "url": "https://dmowiki.com/Server_Continent_Desert"
+    },
+    {
+      "title": "Server Continent Canyon",
+      "url": "https://dmowiki.com/Server_Continent_Canyon"
+    },
+    {
+      "title": "Sinduramon",
+      "url": "https://dmowiki.com/Sinduramon"
+    },
+    {
+      "title": "Elemental Attributes",
+      "url": "https://dmowiki.com/Elemental_Attributes"
+    },
+    {
+      "title": "Blossomon",
+      "url": "https://dmowiki.com/Blossomon"
+    },
+    {
+      "title": "Baihumon",
+      "url": "https://dmowiki.com/Baihumon"
+    }
+  ],
+  "external_links": [
+    "https://dmowiki.com/index.php?title=Trace_of_Black_Steel_(Hard_Mode)&oldid=76029"
+  ],
+  "images": [
+    {
+      "name": "검은 강철의 잔영 (Instance Dungeon).png",
+      "url": "/images/1/16/%EA%B2%80%EC%9D%80_%EA%B0%95%EC%B2%A0%EC%9D%98_%EC%9E%94%EC%98%81_%28Instance_Dungeon%29.png",
+      "local_file": null
+    },
+    {
+      "name": "Pass Traces of Black Steel.png",
+      "url": "/images/7/71/Pass_Traces_of_Black_Steel.png",
+      "local_file": null
+    },
+    {
+      "name": "Energy of Steel.png",
+      "url": "/images/d/d7/Energy_of_Steel.png",
+      "local_file": null
+    },
+    {
+      "name": "Exclamation Mark.png",
+      "url": "/images/5/53/Exclamation_Mark.png",
+      "local_file": null
+    },
+    {
+      "name": "Sinduramon Search Icon.png",
+      "url": "/images/8/8b/Sinduramon_Search_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "Aggressive monsters attack you first.",
+      "url": "/images/5/5c/Aggressive.png",
+      "local_file": null
+    },
+    {
+      "name": "Data: Strong against Vaccine - weak against Virus",
+      "url": "/images/7/7d/Data.png",
+      "local_file": null
+    },
+    {
+      "name": "Thunder: is strong against Steel (× 25) - weak against Pitch Black (× -25) - somewhat strong against Thunder (× 10)",
+      "url": "/images/3/3d/Thunder.png",
+      "local_file": null
+    },
+    {
+      "name": "Blossomon Search Icon.png",
+      "url": "/images/6/67/Blossomon_Search_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "Aggressive monsters attack you first.",
+      "url": "/images/5/5c/Aggressive.png",
+      "local_file": null
+    },
+    {
+      "name": "Data: Strong against Vaccine - weak against Virus",
+      "url": "/images/7/7d/Data.png",
+      "local_file": null
+    },
+    {
+      "name": "Wood: is strong against Land (× 25) - weak against Wind (× -25) - somewhat strong against Wood (× 10)",
+      "url": "/images/d/df/Wood.png",
+      "local_file": null
+    },
+    {
+      "name": "Baihumon Search Icon.png",
+      "url": "/images/4/4d/Baihumon_Search_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "Aggressive monsters attack you first.",
+      "url": "/images/5/5c/Aggressive.png",
+      "local_file": null
+    },
+    {
+      "name": "Data: Strong against Vaccine - weak against Virus",
+      "url": "/images/7/7d/Data.png",
+      "local_file": null
+    },
+    {
+      "name": "Steel: is strong against Light (× 25) - weak against Thunder (× -25) - somewhat strong against Steel (× 10)",
+      "url": "/images/c/c9/Steel.png",
+      "local_file": null
+    },
+    {
+      "name": "Four Holy Beast Dungeon Box.png",
+      "url": "/images/a/a9/Four_Holy_Beast_Dungeon_Box.png",
+      "local_file": null
+    },
+    {
+      "name": "DigiSoul Food HP B.png",
+      "url": "/images/d/d2/DigiSoul_Food_HP_B.png",
+      "local_file": null
+    },
+    {
+      "name": "DigiSoul Food DS B.png",
+      "url": "/images/e/e3/DigiSoul_Food_DS_B.png",
+      "local_file": null
+    },
+    {
+      "name": "DigiSoul Food ALL B.png",
+      "url": "/images/6/6b/DigiSoul_Food_ALL_B.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge AT +50%.png",
+      "url": "/images/3/31/Grace_of_Challenge_AT_%2B50%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge HP Max +50%.png",
+      "url": "/images/7/73/Grace_of_Challenge_HP_Max_%2B50%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge DS Max +50%.png",
+      "url": "/images/0/0b/Grace_of_Challenge_DS_Max_%2B50%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge EXP +1000%.png",
+      "url": "/images/c/c7/Grace_of_Challenge_EXP_%2B1000%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge Skill Damage +100%.png",
+      "url": "/images/6/6f/Grace_of_Challenge_Skill_Damage_%2B100%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge Critical Damage +100%.png",
+      "url": "/images/9/9f/Grace_of_Challenge_Critical_Damage_%2B100%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge MS +35%.png",
+      "url": "/images/9/99/Grace_of_Challenge_MS_%2B35%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Chipset Box.png",
+      "url": "/images/e/e1/Chipset_Box.png",
+      "local_file": null
+    },
+    {
+      "name": "Chipset Box.png",
+      "url": "/images/e/e1/Chipset_Box.png",
+      "local_file": null
+    },
+    {
+      "name": "Baihumon's Flawless Ornament.png",
+      "url": "/images/7/73/Baihumon%27s_Flawless_Ornament.png",
+      "local_file": null
+    },
+    {
+      "name": "Baihumon's Flawless Cape.png",
+      "url": "/images/c/c7/Baihumon%27s_Flawless_Cape.png",
+      "local_file": null
+    },
+    {
+      "name": "Baihumon Shiny Earring.png",
+      "url": "/images/e/ee/Baihumon_Shiny_Earring.png",
+      "local_file": null
+    },
+    {
+      "name": "Four Holy Beast Dungeon Box.png",
+      "url": "/images/a/a9/Four_Holy_Beast_Dungeon_Box.png",
+      "local_file": null
+    },
+    {
+      "name": "DigiSoul Food HP B.png",
+      "url": "/images/d/d2/DigiSoul_Food_HP_B.png",
+      "local_file": null
+    },
+    {
+      "name": "DigiSoul Food DS B.png",
+      "url": "/images/e/e3/DigiSoul_Food_DS_B.png",
+      "local_file": null
+    },
+    {
+      "name": "DigiSoul Food ALL B.png",
+      "url": "/images/6/6b/DigiSoul_Food_ALL_B.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge AT +50%.png",
+      "url": "/images/3/31/Grace_of_Challenge_AT_%2B50%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge HP Max +50%.png",
+      "url": "/images/7/73/Grace_of_Challenge_HP_Max_%2B50%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge DS Max +50%.png",
+      "url": "/images/0/0b/Grace_of_Challenge_DS_Max_%2B50%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge EXP +1000%.png",
+      "url": "/images/c/c7/Grace_of_Challenge_EXP_%2B1000%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge Skill Damage +100%.png",
+      "url": "/images/6/6f/Grace_of_Challenge_Skill_Damage_%2B100%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge Critical Damage +100%.png",
+      "url": "/images/9/9f/Grace_of_Challenge_Critical_Damage_%2B100%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge MS +35%.png",
+      "url": "/images/9/99/Grace_of_Challenge_MS_%2B35%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Chipset Box.png",
+      "url": "/images/e/e1/Chipset_Box.png",
+      "local_file": null
+    },
+    {
+      "name": "Chipset Box.png",
+      "url": "/images/e/e1/Chipset_Box.png",
+      "local_file": null
+    },
+    {
+      "name": "Chipset Box.png",
+      "url": "/images/e/e1/Chipset_Box.png",
+      "local_file": null
+    },
+    {
+      "name": "Baihumon's Flawless Hooded Shirt.png",
+      "url": "/images/9/94/Baihumon%27s_Flawless_Hooded_Shirt.png",
+      "local_file": null
+    },
+    {
+      "name": "Baihumon's Flawless Short Pants.png",
+      "url": "/images/0/04/Baihumon%27s_Flawless_Short_Pants.png",
+      "local_file": null
+    },
+    {
+      "name": "Baihumon Shiny Earring.png",
+      "url": "/images/e/ee/Baihumon_Shiny_Earring.png",
+      "local_file": null
+    },
+    {
+      "name": "Four Holy Beast Dungeon Box.png",
+      "url": "/images/a/a9/Four_Holy_Beast_Dungeon_Box.png",
+      "local_file": null
+    },
+    {
+      "name": "DigiSoul Food HP B.png",
+      "url": "/images/d/d2/DigiSoul_Food_HP_B.png",
+      "local_file": null
+    },
+    {
+      "name": "DigiSoul Food DS B.png",
+      "url": "/images/e/e3/DigiSoul_Food_DS_B.png",
+      "local_file": null
+    },
+    {
+      "name": "DigiSoul Food ALL B.png",
+      "url": "/images/6/6b/DigiSoul_Food_ALL_B.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge AT +50%.png",
+      "url": "/images/3/31/Grace_of_Challenge_AT_%2B50%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge HP Max +50%.png",
+      "url": "/images/7/73/Grace_of_Challenge_HP_Max_%2B50%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge DS Max +50%.png",
+      "url": "/images/0/0b/Grace_of_Challenge_DS_Max_%2B50%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge EXP +1000%.png",
+      "url": "/images/c/c7/Grace_of_Challenge_EXP_%2B1000%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge Skill Damage +100%.png",
+      "url": "/images/6/6f/Grace_of_Challenge_Skill_Damage_%2B100%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge Critical Damage +100%.png",
+      "url": "/images/9/9f/Grace_of_Challenge_Critical_Damage_%2B100%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Grace of Challenge MS +35%.png",
+      "url": "/images/9/99/Grace_of_Challenge_MS_%2B35%25.png",
+      "local_file": null
+    },
+    {
+      "name": "Chipset Box.png",
+      "url": "/images/e/e1/Chipset_Box.png",
+      "local_file": null
+    },
+    {
+      "name": "Chipset Box.png",
+      "url": "/images/e/e1/Chipset_Box.png",
+      "local_file": null
+    },
+    {
+      "name": "Baihumon's Flawless Gloves.png",
+      "url": "/images/b/b0/Baihumon%27s_Flawless_Gloves.png",
+      "local_file": null
+    },
+    {
+      "name": "Baihumon Shiny Earring.png",
+      "url": "/images/e/ee/Baihumon_Shiny_Earring.png",
+      "local_file": null
+    },
+    {
+      "name": "Seal Icon.png",
+      "url": "/images/c/c5/Seal_Icon.png",
+      "local_file": null
+    },
+    {
+      "name": "Flawless Crystal of Trace.png",
+      "url": "/images/1/13/Flawless_Crystal_of_Trace.png",
+      "local_file": null
+    },
+    {
+      "name": "300px-Trace of Black Steel.png",
+      "url": "/images/thumb/d/da/Trace_of_Black_Steel.png/300px-Trace_of_Black_Steel.png",
+      "local_file": null
+    }
+  ]
+}

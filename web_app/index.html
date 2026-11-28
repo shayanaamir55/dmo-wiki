@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digimon Masters Reborn Wiki | Official Database & Guide</title>
+  <meta name="description" content="The definitive Digimon Masters Reborn database. Complete stats, Digimon codex, item listings, evolution guides, and maps.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Outfit:wght@300;400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+  <div id="app">
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="#" class="brand-logo" onclick="navigateTo('home')">
+          <div class="logo-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+          <div class="brand-text">
+            <span class="title-main">DIGIMON MASTERS</span>
+            <span class="title-badge">REBORN WIKI</span>
+          </div>
+        </a>
+
+        <div class="nav-search-bar">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="global-search-input" placeholder="Search Digimon, items, quests, maps... (Press /)" autocomplete="off">
+          <span class="search-kbd">/</span>
+          <div id="search-dropdown" class="search-dropdown hidden"></div>
+        </div>
+
+        <nav class="nav-links">
+          <button class="nav-btn active" data-target="home"><i class="fa-solid fa-house"></i> Home</button>
+          <button class="nav-btn" data-target="codex"><i class="fa-solid fa-dragon"></i> Digimon Codex</button>
+          <button class="nav-btn" data-target="items"><i class="fa-solid fa-shield-halved"></i> Items</button>
+          <button class="nav-btn" data-target="maps"><i class="fa-solid fa-map-location-dot"></i> Maps</button>
+          <button class="nav-btn" data-target="all-pages"><i class="fa-solid fa-database"></i> Database Index</button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+      <!-- Section: Home -->
+      <section id="section-home" class="page-section active">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+          <div class="hero-overlay"></div>
+          <div class="hero-content">
+            <div class="hero-badge"><i class="fa-solid fa-fire-flame-curated"></i> Official Reborn Database</div>
+            <h1 class="hero-title">DIGIMON MASTERS <span class="neon-text">REBORN</span></h1>
+            <p class="hero-subtitle">Explore 2,600+ articles, 72,000+ game assets, evolution trees, stats, maps, and quests.</p>
+            
+            <div class="hero-search-wrapper">
+              <input type="text" id="hero-search" placeholder="Type Digimon name, item or guide (e.g. Omegamon, Vaccine)...">
+              <button class="btn-primary" onclick="triggerHeroSearch()"><i class="fa-solid fa-magnifying-glass"></i> Search Wiki</button>
+            </div>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-pages">2,614</span>
+                  <span class="stat-label">Wiki Articles</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-dragon"></i></div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-digimon">857</span>
+                  <span class="stat-label">Digimon Profiles</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-image"></i></div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-images">72,232</span>
+                  <span class="stat-label">Game Assets</span>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-link"></i></div>
+                <div class="stat-info">
+                  <span class="stat-value" id="stat-links">36,531</span>
+                  <span class="stat-label">Cross Links</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Access Categories -->
+        <div class="section-container">
+          <div class="section-header">
+            <h2><i class="fa-solid fa-cubes"></i> Quick Access Categories</h2>
+            <p>Direct access to essential Digimon Masters Reborn archives</p>
+          </div>
+
+          <div class="category-grid">
+            <div class="cat-card" onclick="filterByCategory('Digimon')">
+              <div class="cat-card-icon cat-digimon"><i class="fa-solid fa-dragon"></i></div>
+              <div class="cat-card-body">
+                <h3>Digimon Codex</h3>
+                <p>857 Mercenaries & Bosses</p>
+              </div>
+            </div>
+            <div class="cat-card" onclick="filterByCategory('Vaccine Attribute')">
+              <div class="cat-card-icon cat-vaccine"><i class="fa-solid fa-shield-cat"></i></div>
+              <div class="cat-card-body">
+                <h3>Vaccine Attribute</h3>
+                <p>274 Digimon Profiles</p>
+              </div>
+            </div>
+            <div class="cat-card" onclick="filterByCategory('Virus Attribute')">
+              <div class="cat-card-icon cat-virus"><i class="fa-solid fa-skull"></i></div>
+              <div class="cat-card-body">
+                <h3>Virus Attribute</h3>
+                <p>305 Digimon Profiles</p>
+              </div>
+            </div>
+            <div class="cat-card" onclick="filterByCategory('Data Attribute')">
+              <div class="cat-card-icon cat-data"><i class="fa-solid fa-microchip"></i></div>
+              <div class="cat-card-body">
+                <h3>Data Attribute</h3>
+                <p>218 Digimon Profiles</p>
+              </div>
+            </div>
+            <div class="cat-card" onclick="filterByCategory('Item')">
+              <div class="cat-card-icon cat-item"><i class="fa-solid fa-gem"></i></div>
+              <div class="cat-card-body">
+                <h3>Items & Equipment</h3>
+                <p>Seals, Eggs & Accessories</p>
+              </div>
+            </div>
+            <div class="cat-card" onclick="filterByCategory('Maps')">
+              <div class="cat-card-icon cat-map"><i class="fa-solid fa-map-location"></i></div>
+              <div class="cat-card-body">
+                <h3>Maps & Dungeons</h3>
+                <p>Zones, Raids & Spawns</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Articles Grid -->
+        <div class="section-container">
+          <div class="section-header">
+            <h2><i class="fa-solid fa-star"></i> Featured Reborn Archives</h2>
+            <p>Explore top Digimon, quests, and game mechanics</p>
+          </div>
+
+          <div id="featured-grid" class="cards-grid">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Section: Codex / Explorer -->
+      <section id="section-explorer" class="page-section">
+        <div class="section-container">
+          <div class="explorer-header">
+            <div>
+              <h1 id="explorer-title">Database Browser</h1>
+              <p id="explorer-count">Showing 0 articles</p>
+            </div>
+            
+            <div class="explorer-controls">
+              <div class="search-box">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="explorer-search" placeholder="Filter current view...">
+              </div>
+
+              <select id="explorer-category-select">
+                <option value="">All Categories</option>
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Type Filter Tabs -->
+          <div class="type-filter-tabs">
+            <button class="filter-tab active" data-type="all">All Entries</button>
+            <button class="filter-tab" data-type="digimon">Digimon</button>
+            <button class="filter-tab" data-type="item">Items</button>
+            <button class="filter-tab" data-type="map">Maps</button>
+            <button class="filter-tab" data-type="quest">Quests</button>
+          </div>
+
+          <!-- Results Grid -->
+          <div id="explorer-grid" class="cards-grid">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination-container">
+            <button id="btn-prev" class="btn-secondary" onclick="changePage(-1)"><i class="fa-solid fa-chevron-left"></i> Previous</button>
+            <span id="page-indicator">Page 1 of 1</span>
+            <button id="btn-next" class="btn-secondary" onclick="changePage(1)">Next <i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Page Viewer Modal -->
+    <div id="article-modal" class="modal-overlay hidden">
+      <div class="modal-container">
+        <header class="modal-header">
+          <div class="modal-title-wrapper">
+            <span id="modal-type-badge" class="badge">Article</span>
+            <h2 id="modal-title">Page Title</h2>
+          </div>
+          <button class="modal-close" onclick="closeArticleModal()"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+
+        <div class="modal-body">
+          <div class="article-meta-bar">
+            <div id="modal-categories" class="categories-list"></div>
+            <div id="modal-scraped-time" class="scraped-time"></div>
+          </div>
+
+          <!-- Article Content -->
+          <div id="modal-content" class="article-content">
+            <div class="loader-spinner"><i class="fa-solid fa-spinner fa-spin"></i> Loading Reborn Archive...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <div class="brand-logo">
+            <div class="logo-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <span class="title-main">DIGIMON MASTERS</span>
+            <span class="title-badge">REBORN WIKI</span>
+          </div>
+          <p>The definitive fan-created database and guide system for Digimon Masters Reborn.</p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="#" onclick="navigateTo('home')">Home</a>
+          <a href="#" onclick="navigateTo('codex')">Digimon Codex</a>
+          <a href="#" onclick="navigateTo('items')">Items & Seals</a>
+          <a href="#" onclick="navigateTo('maps')">Maps & Dungeons</a>
+        </div>
+
+        <div class="footer-stats">
+          <h4>Database Info</h4>
+          <p><i class="fa-solid fa-check"></i> 2,614 Verified Articles</p>
+          <p><i class="fa-solid fa-check"></i> 72,232 Extracted Assets</p>
+          <p><i class="fa-solid fa-shield"></i> Reborn Edition Branding</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Digimon Masters Reborn Wiki. All game assets belong to their respective copyright holders.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

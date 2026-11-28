@@ -1,0 +1,54 @@
+{
+  "title": "Digimon Breakthrough",
+  "page_id": "browser",
+  "namespace": 0,
+  "url": "https://dmowiki.com/Digimon_Breakthrough",
+  "text": "Digimon Breakthrough - Digimon Masters Online Wiki - DMO Wiki\nJump to content\nMain menu\nMain menu\nmove to sidebar\nhide\nNavigation\nMain page\nMercenary Digimon\nHelp the Wiki!\nRecent changes\nNew pages\nSyntax & Editing\nSearch\nSearch\nAppearance\nAppearance\nmove to sidebar\nhide\nText\nSmall\nStandard\nLarge\nThis page always uses small font size\nWidth\nStandard\nWide\nThe content is as wide as possible for your browser window.\nColor\n(beta)\nAutomatic\nLight\nDark\nThis page is always in light mode.\nCreate account\nLog in\nPersonal tools\nCreate account\nLog in\nDiscover more\nTV Guides & Reference\nGames\nMassively Multiplayer Games\nContent Management\nAnime & Manga\nBrowser Games\nCollectible Card Games\nGame\nOnline Communities\nLive Video Streaming\nToggle the table of contents\nContents\nmove to sidebar\nhide\nBeginning\n1\nBase Info\nToggle Base Info subsection\n1.1\nStats\n1.2\nUpgrade Chance\n1.3\nItems\n2\nStrategy\nToggle Strategy subsection\n2.1\nDices Phase: Dice Rolling!\n2.2\nBeginn\n2.3\nExtra\nDigimon Breakthrough\nPage\nDiscussion\nEnglish\nRead\nView source\nView history\nTools\nTools\nmove to sidebar\nhide\nActions\nRead\nView source\nView history\nGeneral\nWhat links here\nRelated changes\nSpecial pages\nPrintable version\nPermanent link\nPage information\nAdvertisements\nFrom Digimon Masters Online Wiki - DMO Wiki\nJewelry for Digimon: Breakthrough!\nRoleplaying\nGames\nBase Info\nEach positive stat is possible up to 3 times.\nEach negative stat is possible up to 2 times.\nChance for 1 correct stat ~13.6%\nChance for 2 same correct stats ~ 1.85%\nChance for 3 same correct stats ~1/10000\nYou can largely ignore the negative stats.\nStats\nUpgrade Chance\nItems\nOption Dice are for rerolling options.\nBreakthrough Data Formal Dive is used to delete the existing break. However, it does not change the options.\nStrategy\nDices Phase: Dice Rolling!\nRoll until you are satisfied.\nBeginn\nNow that you have your stats, you need another 400T (Attempt Count 40 x 10T) to complete the whole thing. Otherwise, the stats will not be accepted. Every time you click on a crystal, it has a chance to upgrade. If the upgrade is successful, you unlock the stat; if not, then you don't.\nIf you are not satisfied with the stats you have received, you can reset them with the \"Dives.\"\nExtra\nThe image shows where you can get stats and where you can't (red, orange). So it doesn't matter what items you get there; you can use them to place the unsuccessful stats at best.\nThis is exploited. First, you want to try to get to the level where you receive stats. For attribute items, this is level 6, and for non-attribute items, it is level 4.\nThen you want to enter level 7/5 with a high chance (over 50%). You can decide whether you want a negative stat that you don't care about or a positive stat that you don't need. Keep doing this until you reach level 10 for the important ones.\nWhen you're done, you have to fill up the negative stats. If you have one that you don't need, use it.\nHowever, the chance is never 100% when things look bad; start over with Divine Format. So it's better to have 600-1000T there.\nRetrieved from \"\nhttps://dmowiki.com/index.php?title=Digimon_Breakthrough&oldid=84706\n\"\nThis page was last edited on 20 January 2026, at 11:57.\nPrivacy policy\nAbout Digimon Masters Online Wiki - DMO Wiki\nDisclaimers",
+  "categories": [],
+  "links": [],
+  "external_links": [
+    "https://dmowiki.com/index.php?title=Digimon_Breakthrough&oldid=84706"
+  ],
+  "images": [
+    {
+      "name": "Breaktough1.PNG",
+      "url": "/images/f/f0/Breaktough1.PNG",
+      "local_file": null
+    },
+    {
+      "name": "BreaktoughStats.PNG",
+      "url": "/images/4/4f/BreaktoughStats.PNG",
+      "local_file": null
+    },
+    {
+      "name": "BreaktoughChance.PNG",
+      "url": "/images/7/7f/BreaktoughChance.PNG",
+      "local_file": null
+    },
+    {
+      "name": "BreaktoughDice.PNG",
+      "url": "/images/0/0e/BreaktoughDice.PNG",
+      "local_file": null
+    },
+    {
+      "name": "BreaktoughDive.PNG",
+      "url": "/images/6/6c/BreaktoughDive.PNG",
+      "local_file": null
+    },
+    {
+      "name": "Break4.png",
+      "url": "/images/9/93/Break4.png",
+      "local_file": null
+    },
+    {
+      "name": "Break5.png",
+      "url": "/images/4/4d/Break5.png",
+      "local_file": null
+    },
+    {
+      "name": "Break6.png",
+      "url": "/images/0/0a/Break6.png",
+      "local_file": null
+    }
+  ]
+}

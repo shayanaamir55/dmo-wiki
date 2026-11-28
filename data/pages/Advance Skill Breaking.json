@@ -1,0 +1,599 @@
+{
+  "title": "Advance Skill Breaking",
+  "page_id": "browser",
+  "namespace": 0,
+  "url": "https://dmowiki.com/Advance_Skill_Breaking",
+  "text": "Advance Skill Breaking - Digimon Masters Online Wiki - DMO Wiki\nJump to content\nMain menu\nMain menu\nmove to sidebar\nhide\nNavigation\nMain page\nMercenary Digimon\nHelp the Wiki!\nRecent changes\nNew pages\nSyntax & Editing\nSearch\nSearch\nAppearance\nAppearance\nmove to sidebar\nhide\nText\nSmall\nStandard\nLarge\nThis page always uses small font size\nWidth\nStandard\nWide\nThe content is as wide as possible for your browser window.\nColor\n(beta)\nAutomatic\nLight\nDark\nThis page is always in light mode.\nCreate account\nLog in\nPersonal tools\nCreate account\nLog in\nDiscover more\nContent Management\nMassively Multiplayer Games\nTV Guides & Reference\nCollectible Card Games\nAnime & Manga\nRoleplaying Games\nLive Video Streaming\nGame\nBrowser Games\nGames\nToggle the table of contents\nContents\nmove to sidebar\nhide\nBeginning\n1\nDefinition\n2\nDescription\n3\nA Example\n4\nAvailability\nAdvance Skill Breaking\nPage\nDiscussion\nEnglish\nRead\nView source\nView history\nTools\nTools\nmove to sidebar\nhide\nActions\nRead\nView source\nView history\nGeneral\nWhat links here\nRelated changes\nSpecial pages\nPrintable version\nPermanent link\nPage information\nAdvertisements\nFrom Digimon Masters Online Wiki - DMO Wiki\nDefinition\nThe\nSkill Break\nis the use of a skill when your Digimon started its normal attack animation in order to interrupt it. The result is that the target receives damages from both attack and skill but in less time that it would normally takes. This method can be used with any Digimon, but a higher\nAttack Speed\nwill make it easier.\nRoleplaying\nGames\nAdvance Skill Break\nis available in some Digimon. It allows it to strike another one with a melee attack while executing a skill\n(need to be completed, thanks)\nDescription\nIn order to\nskill break\n, you need to launch a skill just after hitting the melee attack key. This will cancel the animation by entering in skill animation.\nAdvance Skill Break\nis obtained by pressing the attack button (key 1) right after the digimon starts the skill.\nYou should see in Battle Window that your digimon dealt a normal attack's damages and the skill's damages, the ennemy unable to react before (he does not change his position). Also, the battle will end with your digimon still in striking animation phase.\nA Example\nwhat happens is that... the digimon movement animation uses a file called \".NIF\" and when using a skill it executes this animation, however pressing standby for the engine the skill is canceled, allowing the basic Hit more times, but for us visually the digimon continues the animation of the skill until the end. For this reason we see in battle information using Hit + Skill damage at the same time, with that we do much more damage against a mob.\nAvailability\nList of Noteworthy digimon with ASB\nDigimon\nSkill to use\nASB\nWorks in\nLast Checked\nAlphamon Ouryuken\nF2\nyes\nApril 16th 2021\nAlphamon Ouryuken (Awaken)\nF2*/F3\nyes\nJanuary 29th 2021\nAlphamon Ouryuken (X-Antibody System)\nF2 / F3\nyes\nApril 16th 2021\nArmageddemon (Conflation)\nF1*/ F2*\nyes\nBarbamon X\nF1 / F2 / F3\nYes\nDecember 22nd 2022\nBeelzemon\nF1 / F2\nyes\nMay 23rd 2020\nBeelzemon X\nF1 / F2 / F3\nYes\nDecember 31th 2025\nChaosmon\nF1* / F2* / F3*\nYes\nSeptember 3th 2023\nChaosdramon X\nF1 / F1 / F3\nYes\nDecember 31st 2025\nDemon X\nF1 / F2 / F3\nyes\nDecember 31st 2025\nExamon\nF1\nyes\nExamon X\nF1 / F2 / F3 / F4\nYes\nDecember 31st 2025\nFanglongmon\nF3*\nyes\nMay 23rd 2022\nFanglongmon (Shin)\nF1 / F2 / F3 / F4\nyes\nAugust 28th 2022\nGallantmon X\nF1 / F1 /F3\nyes\nDecember 31st 2025\n[MedievalGallantmon]]\nF1 / F2 / F3\nYes\nDecember 31st 2025\nGallantmon\nF1 / F2\nyes\nMarch 3rd 2023\nGallantmon_(Crimson_Mode)\nF1 / F2\nyes\nJanuary 27th 2025\nGarurumon\nF1 / F2\nyes\nMarch 3rd 2023\nLordKnightmon X\nF1 / F2 / F3\nyes\nDecember 31st 2025\nJesmon X\nF1/ F2 / F3\nyes\nDecember 31st 2025\nLilithmon X\nF1 / F2 / F3\nyes\nJune 17th 2022\nMachinedramon\nF1 / F2\nyes\nJuly 24th 2023\nMastemon\nF1 / F3\nyes\nJune 15th 2022\nMegidramon X\nF1 / F1 / F3\nyes\nJuly 31st 2025\nMillenniummon\nF1 / F2\nyes\nMoon_Millenniumon\nF1 / F2\nyes\nApril 16th 2021\nOmegamon\nF1 / F2\nyes\nSeptember 30th 2022\nOmegamon Alter-S\nF1 / F2\nyes\nDecember 31st 2025\nOmegamon Alter-B\nF1* / F2 / F3\nyes\nDecember 31st 2025\nOmegamon Zwart\nF2\nyes\nDecember 31th 2025\nOmegamon Zwart D\nF3\nyes\nJan 20th 2022\nOmegamon X\nF1 / F2 / F3\nyes\nDecember 31st 2025\nRustTyrannomon\nF2 / F3\nyes\nJuly 30th 2021\nSusanoomon\nF1*\nyes\nApril 16th 2021\nSusanoomon_(Shin)\nF1 / F2 / F3 /F4\nyes\nMarch 25th 2022\nUlforceVeedramon X\nF1 / F2 / F3\nyes\nDecember 31st 2025\nMagnamon X\nF1 / F2 / F3\nyes\nDecember 31th 2025\nSleipmon X\nF1 / F2 / F3\nYes\nDecember 31st 2025\nWarGreymon\nF1 / F2\nyes\nMarch 3rd 2023\nZeedMillenniummon\nF1 / F2 / F3* / F4\nyes\nApril 16th 2021\nNotes: Skills with Asterisks (*) *appear* to have ASB, however the battle window stops for a split second, so it's closer to skill breaking\nOmegamon Alter-B features a pseudo-ASB on its first skill (F1). To trigger it effectively, it is recommended to use the alternative ASB key combination: 'Skill key' followed by 'Stop' and then 'Attack' (F1 -> Stop -> Attack). This is best executed after using the second skill.\n​For optimal DPS, the recommended rotation is: start with a basic attack, then immediately use the second skill (F2) to cancel the attack animation. Follow this with 'Stop' and 'Attack'. Once the F2 animation ends, continue with a basic attack and then use the first skill (F1) to cancel that animation. Immediately press 'Stop' followed by 'Attack' (repeat 'Stop/Attack' 2 or 3 times) to ensure a fluid ASB combo.\nFanglongmon's F3 seems a bit odd, I had removed it last week, but testing it out again it seems like if Fanglongmon isn't close enough to the raid then F3 won't ASB.\nChaosmon's F1, F2 and F3 does only one normal hit during their animations, so it's kind close to an ASB.\nExtra Information\nMercenary DigiEgg Drop Locations\nAdvance Skill Breaking\nRaid Boss\nDebuff System\nDigimon Table\nDS Table\nStat Formula\nExperience Table\nGame Patches\nGlossary\nUnused Content\nRetrieved from \"\nhttps://dmowiki.com/index.php?title=Advance_Skill_Breaking&oldid=84502\n\"\nThis page was last edited on 5 January 2026, at 15:11.\nPrivacy policy\nAbout Digimon Masters Online Wiki - DMO Wiki\nDisclaimers\nDiscover more\nComputer & Video Games\nOnline Communities\nCartoons",
+  "categories": [],
+  "links": [
+    {
+      "title": "Alphamon Ouryuken",
+      "url": "https://dmowiki.com/Alphamon_Ouryuken"
+    },
+    {
+      "title": "Advance Skill Breaking",
+      "url": "https://dmowiki.com/Advance_Skill_Breaking"
+    },
+    {
+      "title": "Alphamon Ouryuken (Awaken)",
+      "url": "https://dmowiki.com/Alphamon_Ouryuken_(Awaken)"
+    },
+    {
+      "title": "Alphamon Ouryuken (X-Antibody System)",
+      "url": "https://dmowiki.com/Alphamon_Ouryuken_(X-Antibody_System)"
+    },
+    {
+      "title": "Armageddemon (Conflation)",
+      "url": "https://dmowiki.com/Armageddemon_(Conflation)"
+    },
+    {
+      "title": "Barbamon X",
+      "url": "https://dmowiki.com/Barbamon_X"
+    },
+    {
+      "title": "Beelzemon",
+      "url": "https://dmowiki.com/Beelzemon"
+    },
+    {
+      "title": "Beelzemon X",
+      "url": "https://dmowiki.com/Beelzemon_X"
+    },
+    {
+      "title": "Chaosmon",
+      "url": "https://dmowiki.com/Chaosmon"
+    },
+    {
+      "title": "Chaosdramon X",
+      "url": "https://dmowiki.com/Chaosdramon_X"
+    },
+    {
+      "title": "Demon X",
+      "url": "https://dmowiki.com/Demon_X"
+    },
+    {
+      "title": "Examon",
+      "url": "https://dmowiki.com/Examon"
+    },
+    {
+      "title": "Examon X",
+      "url": "https://dmowiki.com/Examon_X"
+    },
+    {
+      "title": "Fanglongmon",
+      "url": "https://dmowiki.com/Fanglongmon"
+    },
+    {
+      "title": "Fanglongmon (Shin)",
+      "url": "https://dmowiki.com/Fanglongmon_(Shin)"
+    },
+    {
+      "title": "Gallantmon X",
+      "url": "https://dmowiki.com/Gallantmon_X"
+    },
+    {
+      "title": "Gallantmon",
+      "url": "https://dmowiki.com/Gallantmon"
+    },
+    {
+      "title": "Gallantmon (Crimson Mode)",
+      "url": "https://dmowiki.com/Gallantmon_(Crimson_Mode)"
+    },
+    {
+      "title": "Garurumon",
+      "url": "https://dmowiki.com/Garurumon"
+    },
+    {
+      "title": "LordKnightmon X",
+      "url": "https://dmowiki.com/LordKnightmon_X"
+    },
+    {
+      "title": "Jesmon X",
+      "url": "https://dmowiki.com/Jesmon_X"
+    },
+    {
+      "title": "Lilithmon X",
+      "url": "https://dmowiki.com/Lilithmon_X"
+    },
+    {
+      "title": "Machinedramon",
+      "url": "https://dmowiki.com/Machinedramon"
+    },
+    {
+      "title": "Mastemon",
+      "url": "https://dmowiki.com/Mastemon"
+    },
+    {
+      "title": "Megidramon X",
+      "url": "https://dmowiki.com/Megidramon_X"
+    },
+    {
+      "title": "Millenniummon",
+      "url": "https://dmowiki.com/Millenniummon"
+    },
+    {
+      "title": "Moon Millenniumon",
+      "url": "https://dmowiki.com/Moon_Millenniumon"
+    },
+    {
+      "title": "Omegamon",
+      "url": "https://dmowiki.com/Omegamon"
+    },
+    {
+      "title": "Omegamon Alter-S",
+      "url": "https://dmowiki.com/Omegamon_Alter-S"
+    },
+    {
+      "title": "Omegamon Alter-B",
+      "url": "https://dmowiki.com/Omegamon_Alter-B"
+    },
+    {
+      "title": "Omegamon Zwart",
+      "url": "https://dmowiki.com/Omegamon_Zwart"
+    },
+    {
+      "title": "Omegamon Zwart D",
+      "url": "https://dmowiki.com/Omegamon_Zwart_D"
+    },
+    {
+      "title": "Omegamon X",
+      "url": "https://dmowiki.com/Omegamon_X"
+    },
+    {
+      "title": "RustTyrannomon",
+      "url": "https://dmowiki.com/RustTyrannomon"
+    },
+    {
+      "title": "Susanoomon",
+      "url": "https://dmowiki.com/Susanoomon"
+    },
+    {
+      "title": "Susanoomon (Shin)",
+      "url": "https://dmowiki.com/Susanoomon_(Shin)"
+    },
+    {
+      "title": "UlforceVeedramon X",
+      "url": "https://dmowiki.com/UlforceVeedramon_X"
+    },
+    {
+      "title": "Magnamon X",
+      "url": "https://dmowiki.com/Magnamon_X"
+    },
+    {
+      "title": "Sleipmon X",
+      "url": "https://dmowiki.com/Sleipmon_X"
+    },
+    {
+      "title": "WarGreymon",
+      "url": "https://dmowiki.com/WarGreymon"
+    },
+    {
+      "title": "ZeedMillenniummon",
+      "url": "https://dmowiki.com/ZeedMillenniummon"
+    },
+    {
+      "title": "Mercenary DigiEgg Drop Locations",
+      "url": "https://dmowiki.com/Mercenary_DigiEgg_Drop_Locations"
+    },
+    {
+      "title": "Raid Boss",
+      "url": "https://dmowiki.com/Raid_Boss"
+    },
+    {
+      "title": "Debuff System",
+      "url": "https://dmowiki.com/Debuff_System"
+    },
+    {
+      "title": "Digimon Table",
+      "url": "https://dmowiki.com/Digimon_Table"
+    },
+    {
+      "title": "DS Table",
+      "url": "https://dmowiki.com/DS_Table"
+    },
+    {
+      "title": "Stat Formula",
+      "url": "https://dmowiki.com/Stat_Formula"
+    },
+    {
+      "title": "Experience Table",
+      "url": "https://dmowiki.com/Experience_Table"
+    },
+    {
+      "title": "Game Patches",
+      "url": "https://dmowiki.com/Game_Patches"
+    },
+    {
+      "title": "Glossary",
+      "url": "https://dmowiki.com/Glossary"
+    },
+    {
+      "title": "Unused Content",
+      "url": "https://dmowiki.com/Unused_Content"
+    }
+  ],
+  "external_links": [
+    "https://dmowiki.com/index.php?title=Advance_Skill_Breaking&oldid=84502"
+  ],
+  "images": [
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - Korean Servers!",
+      "url": "/images/d/d4/KDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - Korean Servers!",
+      "url": "/images/d/d4/KDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - Korean Servers!",
+      "url": "/images/d/d4/KDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - North America Servers! (Formerly known as GDMO)",
+      "url": "/images/e/ec/GDMO_Exclusive.png",
+      "local_file": null
+    },
+    {
+      "name": "Only available in the Digimon Masters - South and Central America Server!",
+      "url": "/images/0/0d/LMO_Exclusive.png",
+      "local_file": null
+    }
+  ]
+}

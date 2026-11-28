@@ -1,0 +1,403 @@
+/* Clean MediaWiki Vector Style for Digimon Master Reborn Wiki */
+/* Matches dmowiki.com layout and aesthetics */
+
+:root {
+  --dmr-blue: #3366cc;
+  --dmr-blue-hover: #2a4b8d;
+  --dmr-text: #202122;
+  --dmr-bg: #ffffff;
+  --dmr-body-bg: #f6f7f8;
+  --dmr-border: #a2a9b1;
+  --dmr-border-light: #eaecf0;
+  --dmr-header-bg: #ffffff;
+  --dmr-sidebar-width: 240px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Lato, Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--dmr-text);
+  background-color: var(--dmr-body-bg);
+}
+
+/* Header Styling */
+.vector-header-container {
+  background-color: var(--dmr-header-bg) !important;
+  border-bottom: 1px solid var(--dmr-border-light) !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 56px;
+}
+
+.vector-header {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 100%;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1rem;
+}
+
+.dmr-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dmr-header-logo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none !important;
+}
+
+.dmr-header-logo-img {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+}
+
+.dmr-header-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #202122;
+  letter-spacing: -0.2px;
+}
+
+/* Global Search Bar */
+.dmr-search-wrapper {
+  position: relative;
+  flex: 1;
+  max-width: 480px;
+}
+
+.dmr-search-input {
+  width: 100%;
+  padding: 0.45rem 0.85rem 0.45rem 2.2rem;
+  font-size: 0.9rem;
+  border: 1px solid var(--dmr-border);
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #202122;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dmr-search-input:focus {
+  border-color: var(--dmr-blue);
+  box-shadow: inset 0 0 0 1px var(--dmr-blue);
+}
+
+.dmr-search-icon {
+  position: absolute;
+  left: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #72777d;
+  pointer-events: none;
+  font-size: 0.9rem;
+}
+
+#dmr-search-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid var(--dmr-border);
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  max-height: 420px;
+  overflow-y: auto;
+  z-index: 10000;
+  display: none;
+}
+
+.dmr-search-item {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--dmr-border-light);
+  color: var(--dmr-text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none !important;
+  font-size: 0.88rem;
+}
+
+.dmr-search-item:last-child {
+  border-bottom: none;
+}
+
+.dmr-search-item:hover, .dmr-search-item.active {
+  background-color: #eaecf0;
+  color: var(--dmr-blue) !important;
+}
+
+.dmr-search-item-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: #f8f9fa;
+  flex-shrink: 0;
+}
+
+.dmr-search-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dmr-search-item-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dmr-search-item-badge {
+  font-size: 0.72rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #eaf3ff;
+  color: #3366cc;
+  font-weight: 500;
+}
+
+/* Page Layout Container */
+.dmr-main-container {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  min-height: calc(100vh - 56px);
+  background-color: #ffffff;
+  border-left: 1px solid var(--dmr-border-light);
+  border-right: 1px solid var(--dmr-border-light);
+}
+
+/* Left Sidebar */
+.dmr-sidebar {
+  width: var(--dmr-sidebar-width);
+  flex-shrink: 0;
+  background-color: #f8f9fa;
+  border-right: 1px solid var(--dmr-border-light);
+  padding: 1rem 0;
+  box-sizing: border-box;
+}
+
+.dmr-sidebar-section {
+  margin-bottom: 1.25rem;
+  padding: 0 0.85rem;
+}
+
+.dmr-sidebar-heading {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #54595d;
+  margin: 0 0 0.4rem 0.5rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--dmr-border-light);
+}
+
+.dmr-sidebar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dmr-sidebar-list li {
+  margin: 0;
+}
+
+.dmr-sidebar-list a {
+  display: block;
+  padding: 0.35rem 0.65rem;
+  color: #3366cc;
+  text-decoration: none;
+  font-size: 0.88rem;
+  border-radius: 4px;
+  transition: background-color 0.1s ease;
+}
+
+.dmr-sidebar-list a:hover {
+  background-color: #eaecf0;
+  text-decoration: underline;
+}
+
+/* Main Content Area */
+.dmr-content-area {
+  flex: 1;
+  min-width: 0;
+  padding: 1.5rem 2.25rem 3rem 2.25rem;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+/* Article Heading */
+#firstHeading, .firstHeading {
+  font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+  font-size: 1.85rem;
+  font-weight: 400;
+  margin: 0 0 0.65rem 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--dmr-border);
+  color: #000000;
+}
+
+/* Content Links */
+.dmr-content-area a {
+  color: var(--dmr-blue);
+  text-decoration: none;
+}
+
+.dmr-content-area a:hover {
+  text-decoration: underline;
+}
+
+/* Infobox Placement - Clean right float */
+.infobox, table.infobox, #scraper-infobox {
+  float: right !important;
+  margin: 0 0 1.5rem 1.75rem !important;
+  width: 310px !important;
+  max-width: 320px !important;
+  background-color: #f8f9fa !important;
+  border: 1px solid var(--dmr-border) !important;
+  border-spacing: 0 !important;
+  border-collapse: collapse !important;
+  font-size: 0.88rem !important;
+  clear: right !important;
+}
+
+.infobox th, .infobox td {
+  padding: 5px 8px !important;
+  border: 1px solid var(--dmr-border-light) !important;
+}
+
+.infobox th {
+  background-color: #eaecf0 !important;
+  color: #202122 !important;
+  font-weight: 600 !important;
+}
+
+.infobox img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Wikitables - clean MediaWiki styling */
+.wikitable {
+  background-color: #f8f9fa !important;
+  color: #202122 !important;
+  margin: 1em 0 !important;
+  border: 1px solid var(--dmr-border) !important;
+  border-collapse: collapse !important;
+  font-size: 0.88rem !important;
+}
+
+.wikitable th, .wikitable td {
+  border: 1px solid var(--dmr-border) !important;
+  padding: 0.35em 0.6em !important;
+}
+
+.wikitable th {
+  background-color: #eaecf0 !important;
+  text-align: center !important;
+  font-weight: 600 !important;
+}
+
+/* Headings within content */
+h1, h2, h3, h4, h5, h6 {
+  color: #000000;
+  font-weight: 600;
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  border-bottom: 1px solid var(--dmr-border);
+  padding-bottom: 0.25rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+/* Table of Contents */
+#toc, .toc {
+  background-color: #f8f9fa;
+  border: 1px solid var(--dmr-border);
+  padding: 0.75rem 1.25rem;
+  font-size: 0.88rem;
+  display: inline-block;
+  margin: 1rem 0 1.5rem 0;
+  border-radius: 2px;
+}
+
+.toctitle h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-bottom: none;
+  margin: 0 0 0.35rem 0;
+  padding: 0;
+  text-align: center;
+}
+
+#toc ul {
+  list-style: none;
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+/* Category Links box */
+#catlinks {
+  margin-top: 2.5rem;
+  padding: 0.6rem 0.85rem;
+  background-color: #f8f9fa;
+  border: 1px solid var(--dmr-border-light);
+  border-radius: 3px;
+  font-size: 0.85rem;
+}
+
+/* Ensure evolution and skill tables flow naturally beside infobox without huge gaps */
+.mw-parser-output {
+  overflow: visible;
+}
+
+/* Images alignment */
+.mw-file-element {
+  vertical-align: middle;
+}
+
+/* Responsive collapse for tablets and mobile */
+@media (max-width: 900px) {
+  .dmr-main-container {
+    flex-direction: column;
+  }
+  .dmr-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--dmr-border-light);
+  }
+  .dmr-content-area {
+    padding: 1rem 1.25rem;
+  }
+  .infobox, table.infobox, #scraper-infobox {
+    float: none !important;
+    margin: 1rem auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
