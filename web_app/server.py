@@ -71,7 +71,13 @@ def get_vector_svg_icon(name):
     }
     return icons.get(name, '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><path d="M10 2a8 8 0 1 0 8 8 8 8 0 0 0-8-8z"/></svg>')
 
+RESOLVED_IMAGE_PATH_CACHE = {}
+FILE_BYTES_CACHE = {}
+
 def resolve_local_image_path(path):
+    if path in RESOLVED_IMAGE_PATH_CACHE:
+        return RESOLVED_IMAGE_PATH_CACHE[path]
+
     parsed = unquote(urlparse(path).path.split('?')[0])
     filename = Path(parsed).name
     if not filename:
@@ -81,16 +87,19 @@ def resolve_local_image_path(path):
     if filename_lower in ("logo.png", "favicon.ico") or "/skins/dmo/logo.png" in path.lower():
         logo_file = STYLES_DIR / "logo.png"
         if logo_file.exists():
+            RESOLVED_IMAGE_PATH_CACHE[path] = logo_file
             return logo_file
-
-    refresh_image_files_index()
 
     # 1. Exact match / space / underscore
     if filename_lower in EXACT_IMAGE_MAP:
-        return DATA_IMAGES_DIR / EXACT_IMAGE_MAP[filename_lower]
+        res = DATA_IMAGES_DIR / EXACT_IMAGE_MAP[filename_lower]
+        RESOLVED_IMAGE_PATH_CACHE[path] = res
+        return res
     fl_space = filename_lower.replace('_', ' ')
     if fl_space in EXACT_IMAGE_MAP:
-        return DATA_IMAGES_DIR / EXACT_IMAGE_MAP[fl_space]
+        res = DATA_IMAGES_DIR / EXACT_IMAGE_MAP[fl_space]
+        RESOLVED_IMAGE_PATH_CACHE[path] = res
+        return res
 
     target_px = None
     px_match = re.match(r'^(\d+)px-', filename)
@@ -117,7 +126,9 @@ def resolve_local_image_path(path):
                 if "250px" in c:
                     best = c
                     break
-        return DATA_IMAGES_DIR / best
+        res = DATA_IMAGES_DIR / best
+        RESOLVED_IMAGE_PATH_CACHE[path] = res
+        return res
 
     # 3. Check parent directory if this is a thumbnail path e.g. /images/thumb/7/72/MirageGaogamon.png/168px-...
     parent_name = Path(parsed).parent.name
@@ -138,8 +149,11 @@ def resolve_local_image_path(path):
                     if "250px" in c:
                         best = c
                         break
-            return DATA_IMAGES_DIR / best
+            res = DATA_IMAGES_DIR / best
+            RESOLVED_IMAGE_PATH_CACHE[path] = res
+            return res
 
+    RESOLVED_IMAGE_PATH_CACHE[path] = None
     return None
 
 class DigimonMasterRebornHandler(http.server.SimpleHTTPRequestHandler):
@@ -439,31 +453,48 @@ class DigimonMasterRebornHandler(http.server.SimpleHTTPRequestHandler):
     def serve_file(self, file_path):
         ext = file_path.suffix.lower()
         content_type = "text/plain"
+        is_static_asset = False
         if ext == ".css":
             content_type = "text/css; charset=utf-8"
+            is_static_asset = True
         elif ext == ".js":
             content_type = "application/javascript; charset=utf-8"
+            is_static_asset = True
         elif ext == ".json":
             content_type = "application/json; charset=utf-8"
         elif ext in (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg"):
+            is_static_asset = True
             if ext == ".png": content_type = "image/png"
             elif ext in (".jpg", ".jpeg"): content_type = "image/jpeg"
             elif ext == ".gif": content_type = "image/gif"
             elif ext == ".webp": content_type = "image/webp"
             elif ext == ".svg": content_type = "image/svg+xml"
 
+        cache_key = str(file_path)
+        if cache_key in FILE_BYTES_CACHE:
+            content_bytes = FILE_BYTES_CACHE[cache_key]
+        else:
+            with open(file_path, "rb") as f:
+                content_bytes = f.read()
+            if len(content_bytes) < 1024 * 1024:  # Cache files under 1MB in RAM
+                FILE_BYTES_CACHE[cache_key] = content_bytes
+
         self.send_response(200)
         self.send_header("Content-Type", content_type)
-        self.send_header("Content-Length", str(file_path.stat().st_size))
+        self.send_header("Content-Length", str(len(content_bytes)))
+        if is_static_asset:
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable")
         self.end_headers()
-        with open(file_path, "rb") as f:
-            self.wfile.write(f.read())
+        self.wfile.write(content_bytes)
+
+class ThreadedTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
+    daemon_threads = True
+    allow_reuse_address = True
 
 def main():
     os.chdir(BASE_DIR)
-    socketserver.TCPServer.allow_reuse_address = True
 
-    with socketserver.TCPServer(("0.0.0.0", PORT), DigimonMasterRebornHandler) as httpd:
+    with ThreadedTCPServer(("0.0.0.0", PORT), DigimonMasterRebornHandler) as httpd:
         print("=" * 60)
         print(f"DIGIMON MASTER REBORN MEDIAWIKI SERVER RUNNING")
         print(f"URL: http://localhost:{PORT}")
