@@ -35,12 +35,13 @@ POST_OX_KEYWORDS = [
     'future mode', 'lotusmon', 'ophanimon falldown mode',
     # Ghost Game
     'gammamon', 'jellymon', 'angoramon', 'betelgammamon', 'bettelgammamon',
-    'symbareangoramon', 'tesla jellymon', 'amphimon', 'canoweissmon', 'siriusmon',
+    'symbareangoramon', 'tesla jellymon', 'amphimon', 'canoweissmon', 'canweissmon', 'siriusmon',
     'thetismon', 'lamortemon', 'diarbbitmon',
     # Xros Wars / Shoutmon
     'shoutmon x7', 'shoutmon x5', 'shoutmon x4', 'shoutmon x3', 'shoutmon x2', 'shoutmon dx',
     'x7sm', 'omegashoutmon', 'zekegreymon', 'mailbirdramon', 'sparrowmon', 'greymon (2010)',
     'greymon (c)', 'metalgreymon (c)', 'xros up', 'xross up',
+    'ballistamon', 'dark knightmon', 'darkknightmon',
     # Packages
     'cross package',
     # Other post-OX

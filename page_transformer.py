@@ -98,6 +98,77 @@ def get_category_pages(cat_name):
     except Exception:
         return []
 
+INFOBOX_RENDER_CACHE = {}
+INFOBOX_ICON_CACHE = {}
+
+def _extract_infobox_image(name, want_icon=False):
+    cache = INFOBOX_ICON_CACHE if want_icon else INFOBOX_RENDER_CACHE
+    key = name.lower().strip()
+    if key in cache:
+        return cache[key]
+
+    build_raw_html_map()
+    clean_sp = name.replace("_", " ").strip()
+    fn = safe_filename(clean_sp).lower()
+    html_path = RAW_HTML_MAP.get(fn)
+    if not html_path or not html_path.exists():
+        cache[key] = None
+        return None
+
+    try:
+        with open(html_path, "r", encoding="utf-8", errors="ignore") as f:
+            raw = f.read()
+        soup = BeautifulSoup(raw, "lxml")
+
+        # Follow wiki redirect if applicable
+        redir = soup.find(class_="redirectMsg")
+        if redir:
+            a = redir.find("a", href=True)
+            if a:
+                target = a.get("title") or a.get_text(strip=True)
+                if target and target.lower().strip() != key:
+                    res = _extract_infobox_image(target, want_icon=want_icon)
+                    cache[key] = res
+                    return res
+
+        # If looking for an icon, check for an _Icon.png link matching this Digimon
+        if want_icon:
+            for img in soup.find_all("img"):
+                src = img.get("src", "")
+                if "icon" in src.lower() and "x-antibody" not in src.lower():
+                    a = img.find_parent("a")
+                    atitle = (a.get("title") or "").lower().strip() if a else ""
+                    if atitle == key or (atitle and atitle in key):
+                        res = resolve_local_image_src(src)
+                        if res and res.startswith("/images_asset/"):
+                            cache[key] = res
+                            return res
+
+        # Otherwise extract primary large render from infobox or parser output
+        container = soup.find(id="scraper-infobox") or soup.find(class_="infobox") or soup.find(class_="mw-parser-output")
+        if container:
+            for img in container.find_all("img"):
+                src = img.get("src", "")
+                if not src or "images" not in src:
+                    continue
+                sl = src.lower()
+                if any(b in sl for b in ["_icon", " icon", "attribute", "arrow", "8594", "8595", "8596", "vaccine.png", "virus.png", "data.png", "none.png"]):
+                    continue
+                try:
+                    w = int(img.get("width") or 0)
+                except Exception:
+                    w = 0
+                if w >= 80 or "250px" in sl or "200px" in sl or "300px" in sl or "150px" in sl:
+                    res = resolve_local_image_src(src)
+                    if res and res.startswith("/images_asset/"):
+                        cache[key] = res
+                        return res
+    except Exception:
+        pass
+
+    cache[key] = None
+    return None
+
 def get_page_icon(name):
     if not name:
         return None
@@ -133,7 +204,7 @@ def get_page_icon(name):
                 return f"/images_asset/{quote(c)}"
         return f"/images_asset/{quote(BASE_IMAGE_MAP[k][0])}"
 
-    return None
+    return _extract_infobox_image(name, want_icon=True)
 
 def get_page_3d_render(name):
     if not name:
@@ -197,6 +268,10 @@ def get_page_3d_render(name):
                 if "250px" in c:
                     return f"/images_asset/{quote(c)}"
 
+    infobox_render = _extract_infobox_image(name, want_icon=False)
+    if infobox_render:
+        return infobox_render
+
     return get_page_icon(name)
 
 def get_similar_pages(title):
@@ -249,12 +324,13 @@ POST_OX_KEYWORDS = [
     'future mode', 'lotusmon', 'ophanimon falldown mode',
     # Ghost Game
     'gammamon', 'jellymon', 'angoramon', 'betelgammamon', 'bettelgammamon',
-    'symbareangoramon', 'tesla jellymon', 'amphimon', 'canoweissmon', 'siriusmon',
+    'symbareangoramon', 'tesla jellymon', 'amphimon', 'canoweissmon', 'canweissmon', 'siriusmon',
     'thetismon', 'lamortemon', 'diarbbitmon',
     # Xros Wars / Shoutmon
     'shoutmon x7', 'shoutmon x5', 'shoutmon x4', 'shoutmon x3', 'shoutmon x2', 'shoutmon dx',
     'x7sm', 'omegashoutmon', 'zekegreymon', 'mailbirdramon', 'sparrowmon', 'greymon (2010)',
     'greymon (c)', 'metalgreymon (c)', 'xros up', 'xross up',
+    'ballistamon', 'dark knightmon', 'darkknightmon',
     # Packages
     'cross package',
     # Other post-OX
@@ -879,9 +955,14 @@ def transform_page_html(title="Main Page"):
     ))):
         ad.decompose()
 
-    # Unwrap Google AdSense inline text annotation links/wrappers (google-anno-skip, google-anno-sc)
+    # Decompose injected Google AdSense chip divs (google-anno-sc/google-anno-skip), unwrap inline text spans
     for ganno in list(soup.find_all(class_=lambda c: c and "google-anno" in str(c))):
-        if getattr(ganno, "attrs", None) is not None:
+        if getattr(ganno, "attrs", None) is None:
+            continue
+        cls = " ".join(ganno.get("class") or [])
+        if ganno.name == "div" or "google-anno-sc" in cls or "google-anno-skip" in cls:
+            ganno.decompose()
+        else:
             ganno.unwrap()
 
     for el in list(soup.find_all(string=lambda t: t and 'Discover more' in t)):
@@ -1015,6 +1096,60 @@ def transform_page_html(title="Main Page"):
                     curr = nxt
                 h.decompose()
 
+    # Clean Level Up Guide & Old Leveling for Max Level 120 (Verdandi & Odaiba)
+    if clean_title in ["Level Up Guide", "LevelUpGuide", "Old Leveling"]:
+        for el in list(soup.find_all(["p", "li"])):
+            if getattr(el, "attrs", None) is None:
+                continue
+            t = el.get_text(" ", strip=True).lower()
+            if any(k in t for k in [
+                "very important for d-unit", "spiral mountain and d-reaper",
+                "130+ digimon", "d-ark vice", "key ring"
+            ]):
+                el.decompose()
+
+        for text_node in list(soup.find_all(string=True)):
+            if text_node.parent and text_node.parent.name not in ["script", "style"]:
+                s = str(text_node)
+                orig_s = s
+                s = s.replace("Maps are only necessary from 150 onwards; before that, they have become quite unnecessary without a quest.", "Leveling maps in Digimon Master Reborn progress up to Level 120 (Verdandi Terminal & Odaiba).")
+                s = s.replace("max 130", "max 120").replace("Tamer 140", "Tamer Lv. 120").replace("to 150", "to 120")
+                s = s.replace("level 140", "level 120").replace("101-150", "101-120").replace("81-140", "81-120").replace("81-121(130/135/140)", "81-120")
+                if s != orig_s:
+                    text_node.replace_with(s)
+
+        for tr in list(soup.find_all("tr")):
+            if getattr(tr, "attrs", None) is None or tr.find("table"):
+                continue
+            tr_txt = tr.get_text(" ", strip=True).lower()
+            if any(k in tr_txt for k in [
+                "91-103", "103-140", "140-150", "150-170", "150-180", "tamer 160",
+                "121-150", "150+", "130-150", "110-170", "level 120 - 130", "level 130 - 140",
+                "west_shinjuku", "east_shinjuku", "west shinjuku", "east shinjuku",
+                "kaiser's_territory", "kaiser's territory", "kaiser domain dungeon",
+                "back_of_the_empire", "back of the empire", "stage_of_clown", "stage of clown",
+                "void space", "spiral mountain", "rainbow bridge", "the top of a nightmare", "underground city"
+            ]):
+                tr.decompose()
+
+        # Append clean 91-120 Odaiba/Verdandi row on Level Up Guide Map table if missing
+        map_span = soup.find("span", id="Map")
+        if map_span and map_span.parent:
+            map_tbl = map_span.parent.find_next("table")
+            if map_tbl:
+                tbody = map_tbl.find("tbody") or map_tbl
+                if "91-120" not in map_tbl.get_text():
+                    new_tr = soup.new_tag("tr")
+                    td1 = soup.new_tag("td"); td1.string = "91-120"
+                    td2 = soup.new_tag("td"); td2.string = "Area Quests & Wild Digimon"
+                    td3 = soup.new_tag("td")
+                    a1 = soup.new_tag("a", href="/wiki/Odaiba"); a1.string = "Odaiba"
+                    a2 = soup.new_tag("a", href="/wiki/Big_Sight"); a2.string = "Big Sight"
+                    a3 = soup.new_tag("a", href="/wiki/Versandi_Terminal"); a3.string = "Versandi Terminal"
+                    td3.append(a1); td3.append(", "); td3.append(a2); td3.append(" / "); td3.append(a3)
+                    new_tr.append(td1); new_tr.append(td2); new_tr.append(td3)
+                    tbody.append(new_tr)
+
     # 7. Purge Spiral Key Ring, Zero Unit, Kaiser Goggles, Ghost Key, D-Ark, New Dungeon Digivices, Cite errors/refs, and Post-OX sections
     # 7.0 Purge Cite errors and reference lists/footnotes
     for el in list(soup.find_all(class_=lambda c: c and ("mw-ext-cite-error" in c or "mw-references-wrap" in c))):
@@ -1140,16 +1275,34 @@ def transform_page_html(title="Main Page"):
             if any(k in tr_text for k in bad_row_keywords):
                 tr.decompose()
             elif any(kw in tr_text for kw in POST_OX_KEYWORDS):
-                # Check if the row contains ANY kept / whitelisted Digimon or valid links
+                # Check if the row contains ANY kept Digimon (ignore helper links like X-Antibody System or File:)
+                helper_links = {"x-antibody system", "x-antibody factor", "jogress", "burst mode", "armor digivolution", "variant"}
                 links = tr.find_all("a", href=True)
                 has_kept_digimon = False
                 if links:
                     for l in links:
+                        lhref = unquote(str(l.get("href", ""))).lower()
                         ltitle = (l.get("title") or l.get_text() or "").strip().lower()
-                        if ltitle in WHITELIST_KEEP or (ltitle and not is_excluded_page(ltitle)):
+                        if (
+                            not ltitle
+                            or ltitle in helper_links
+                            or ltitle.startswith(("file:", "category:", "x-antibody factor", "x-antibody system", "link={{{x-antibody"))
+                            or "x-antibody factor" in ltitle
+                            or "/file:" in lhref
+                            or "/x-antibody_factor" in lhref
+                            or "/x-antibody factor" in lhref
+                        ):
+                            continue
+                        if ltitle in WHITELIST_KEEP or not is_excluded_page(ltitle):
                             has_kept_digimon = True
                             break
                 if not has_kept_digimon and 'omegamon x' not in tr_text and 'zeedgarurumon' not in tr_text:
+                    # Also remove an immediately preceding pure-arrow row (e.g. ↓ pointing to excluded X-Antibody)
+                    prev_tr = tr.find_previous_sibling("tr")
+                    if prev_tr and not prev_tr.find("a"):
+                        pimgs = prev_tr.find_all("img")
+                        if pimgs and all(any(arr in (img.get("src") or "").lower() for arr in ARROW_FILENAMES) for img in pimgs) and not prev_tr.get_text(strip=True):
+                            prev_tr.decompose()
                     tr.decompose()
 
     # 8. Resolve all Image src attributes and strip srcset
@@ -1235,9 +1388,38 @@ def transform_page_html(title="Main Page"):
                 else:
                     del a["class"]
 
-    # 9.5 Clean up orphan arrows and empty table cells in evolution tables
+    # 9.5 Clean up orphan arrows, orphan X-Antibody captions, and empty cells in evolution tables
+    helper_titles = {"x-antibody system", "x-antibody factor", "jogress", "burst mode", "armor digivolution", "variant"}
     for table in soup.find_all("table"):
         for tr in list(table.find_all("tr")):
+            if getattr(tr, "attrs", None) is None or tr.find("table"):
+                continue
+            tr_txt = tr.get_text(" ", strip=True).lower()
+            if "x-antibody factor" in tr_txt:
+                real_links = []
+                for a in tr.find_all("a", href=True):
+                    lhref = unquote(str(a.get("href", ""))).lower()
+                    ltitle = (a.get("title") or a.get_text() or "").strip().lower()
+                    if (
+                        not ltitle
+                        or ltitle in helper_titles
+                        or ltitle.startswith(("file:", "category:", "x-antibody factor", "x-antibody system", "link={{{x-antibody"))
+                        or "x-antibody factor" in ltitle
+                        or "/file:" in lhref
+                        or "/x-antibody_factor" in lhref
+                        or "/x-antibody factor" in lhref
+                    ):
+                        continue
+                    real_links.append(a)
+                if not real_links:
+                    prev_tr = tr.find_previous_sibling("tr")
+                    if prev_tr and not prev_tr.find("a") and not prev_tr.get_text(strip=True):
+                        pimgs = prev_tr.find_all("img")
+                        if pimgs and all(any(arr in (img.get("src") or "").lower() for arr in ARROW_FILENAMES) for img in pimgs):
+                            prev_tr.decompose()
+                    tr.decompose()
+                    continue
+
             tds = tr.find_all("td")
             for i in range(1, len(tds)):
                 if not tds[i].get_text().strip() and not tds[i].find("img"):
@@ -1253,9 +1435,9 @@ def transform_page_html(title="Main Page"):
         if not table.get_text(strip=True) and not table.find("img"):
             table.decompose()
 
-    # 9.7 Decompose empty #catlinks container if all categories were maintenance/excluded
+    # 9.7 Decompose empty #catlinks container if all category items were maintenance/excluded
     catlinks = soup.find(id="catlinks")
-    if catlinks and not catlinks.find_all("a"):
+    if catlinks and not catlinks.find_all("li"):
         catlinks.decompose()
 
     # 9.8 Prune empty placeholder headings (bottom-up from h5 to h2) inside .mw-parser-output

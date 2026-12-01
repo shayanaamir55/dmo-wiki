@@ -3211,94 +3211,6 @@
     "links_count": 18
   },
   {
-    "title": "Ballistamon (Mega)",
-    "display_title": "Ballistamon (Mega)",
-    "type": "digimon",
-    "categories": [
-      "Digimon Rank A",
-      "Mega",
-      "Unknown Attribute",
-      "Steel Attribute",
-      "Short Attacker",
-      "Machine Type",
-      "Metal Empire",
-      "Digimon"
-    ],
-    "snippet": "Ballistamon (Mega) - Digimon Master Reborn Wiki - DMR Wiki Jump to content Main menu Main menu move to sidebar hide Navigation Main page Mercenary Digimon Help the Wiki! Recent changes New pages Syntax & Editing Search Search Appearance Appearance m",
-    "image": "/images_asset/250px-Ballistamon (Mega).png",
-    "images_count": 44,
-    "links_count": 11
-  },
-  {
-    "title": "Ballistamon Champion",
-    "display_title": "Ballistamon Champion",
-    "type": "article",
-    "categories": [],
-    "snippet": "Ballistamon Champion - Digimon Master Reborn Wiki - DMR Wiki Jump to content Main menu Main menu move to sidebar hide Navigation Main page Mercenary Digimon Help the Wiki! Recent changes New pages Syntax & Editing Search Search Appearance Appearance",
-    "image": null,
-    "images_count": 0,
-    "links_count": 1
-  },
-  {
-    "title": "Ballistamon Package",
-    "display_title": "Ballistamon Package",
-    "type": "article",
-    "categories": [],
-    "snippet": "Ballistamon Package - Digimon Master Reborn Wiki - DMR Wiki Jump to content Main menu Main menu move to sidebar hide Navigation Main page Mercenary Digimon Help the Wiki! Recent changes New pages Syntax & Editing Search Search Appearance Appearance",
-    "image": "/images_asset/Ballistamon Package.png",
-    "images_count": 1,
-    "links_count": 3
-  },
-  {
-    "title": "Ballistamon Ultimate",
-    "display_title": "Ballistamon Ultimate",
-    "type": "article",
-    "categories": [],
-    "snippet": "Ballistamon Ultimate - Digimon Master Reborn Wiki - DMR Wiki Jump to content Main menu Main menu move to sidebar hide Navigation Main page Mercenary Digimon Help the Wiki! Recent changes New pages Syntax & Editing Search Search Appearance Appearance",
-    "image": null,
-    "images_count": 0,
-    "links_count": 1
-  },
-  {
-    "title": "Ballistamon mega",
-    "display_title": "Ballistamon mega",
-    "type": "digimon",
-    "categories": [
-      "Digimon Rank A",
-      "Mega",
-      "Unknown Attribute",
-      "Steel Attribute",
-      "Short Attacker",
-      "Machine Type",
-      "Metal Empire",
-      "Digimon"
-    ],
-    "snippet": "Ballistamon (Mega) - Digimon Master Reborn Wiki - DMR Wiki Jump to content Main menu Main menu move to sidebar hide Navigation Main page Mercenary Digimon Help the Wiki! Recent changes New pages Syntax & Editing Search Search Appearance Appearance m",
-    "image": "/images_asset/250px-Ballistamon (Mega).png",
-    "images_count": 44,
-    "links_count": 12
-  },
-  {
-    "title": "Ballistamon",
-    "display_title": "Ballistamon",
-    "type": "digimon",
-    "categories": [
-      "Rookie",
-      "Unknown Attribute",
-      "Steel Attribute",
-      "Short Attacker",
-      "Machine Type",
-      "Metal Empire",
-      "Mercenary Digimon",
-      "Rock",
-      "Digimon"
-    ],
-    "snippet": "Ballistamon - Digimon Master Reborn Wiki - DMR Wiki Jump to content Main menu Main menu move to sidebar hide Navigation Main page Mercenary Digimon Help the Wiki! Recent changes New pages Syntax & Editing Search Search Appearance Appearance move to",
-    "image": "/images_asset/250px-Ballistamon.png",
-    "images_count": 44,
-    "links_count": 10
-  },
-  {
     "title": "BanchouLeomon",
     "display_title": "BanchouLeomon",
     "type": "digimon",
@@ -4850,24 +4762,6 @@
     "image": "/images_asset/250px-CannonBeemon.png",
     "images_count": 31,
     "links_count": 18
-  },
-  {
-    "title": "Canweissmon",
-    "display_title": "Canweissmon",
-    "type": "digimon",
-    "categories": [
-      "Ultimate",
-      "Vaccine Attribute",
-      "Fire Attribute",
-      "Short Attacker",
-      "Sky Dragon Type",
-      "Virus Busters",
-      "Digimon"
-    ],
-    "snippet": "Canoweissmon - Digimon Master Reborn Wiki - DMR Wiki Jump to content Main menu Main menu move to sidebar hide Navigation Main page Mercenary Digimon Help the Wiki! Recent changes New pages Syntax & Editing Search Search Appearance Appearance move to",
-    "image": "/images_asset/250px-Canoweissmon.png",
-    "images_count": 26,
-    "links_count": 11
   },
   {
     "title": "Capsule Coin",
@@ -6669,26 +6563,6 @@
     "links_count": 1
   },
   {
-    "title": "Dark Knightmon",
-    "display_title": "Dark Knightmon",
-    "type": "digimon",
-    "categories": [
-      "Digimon Rank S+",
-      "Jogress",
-      "Virus Attribute",
-      "Pitch Black Attribute",
-      "Short Attacker",
-      "Dark Knight Type",
-      "Nightmare Soldiers",
-      "Mercenary Digimon",
-      "Digimon"
-    ],
-    "snippet": "DarkKnightmon - Digimon Master Reborn Wiki - DMR Wiki Jump to content Main menu Main menu move to sidebar hide Navigation Main page Mercenary Digimon Help the Wiki! Recent changes New pages Syntax & Editing Search Search Appearance Appearance move t",
-    "image": "/images_asset/250px-DarkKnightmon.png",
-    "images_count": 34,
-    "links_count": 14
-  },
-  {
     "title": "Dark Masters",
     "display_title": "Dark Masters",
     "type": "article",
@@ -6774,26 +6648,6 @@
     "image": "/images_asset/250px-DarkDramon.png",
     "images_count": 30,
     "links_count": 14
-  },
-  {
-    "title": "DarkKnightmon",
-    "display_title": "DarkKnightmon",
-    "type": "digimon",
-    "categories": [
-      "Digimon Rank S+",
-      "Jogress",
-      "Virus Attribute",
-      "Pitch Black Attribute",
-      "Short Attacker",
-      "Dark Knight Type",
-      "Nightmare Soldiers",
-      "Mercenary Digimon",
-      "Digimon"
-    ],
-    "snippet": "DarkKnightmon - Digimon Master Reborn Wiki - DMR Wiki Jump to content Main menu Main menu move to sidebar hide Navigation Main page Mercenary Digimon Help the Wiki! Recent changes New pages Syntax & Editing Search Search Appearance Appearance move t",
-    "image": "/images_asset/250px-DarkKnightmon.png",
-    "images_count": 34,
-    "links_count": 13
   },
   {
     "title": "DarkSkullMeramon",
