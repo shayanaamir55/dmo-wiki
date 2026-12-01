@@ -4,7 +4,7 @@ import re
 import sqlite3
 from pathlib import Path
 from urllib.parse import parse_qs, quote, unquote, urlparse
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Comment
 
 BASE_DIR = Path(__file__).parent.resolve()
 DATA_DIR = BASE_DIR / "data"
@@ -379,7 +379,7 @@ def safe_filename(name):
     return name[:180]
 
 def resolve_local_image_src(src):
-    if not src or src.startswith("data:"):
+    if not src or src.startswith("data:") or src.startswith("/styles/"):
         return src
 
     src_lower = src.lower()
@@ -513,30 +513,108 @@ def transform_page_html(title="Main Page"):
 
     head = soup.find("head")
     if head:
+        # Ensure favicon uses new transparent DMR logo
+        for fav in list(head.find_all("link", rel=lambda r: r and "icon" in str(r).lower())):
+            fav["href"] = "/styles/logo.png?v=3"
         head.append(soup.new_tag("link", rel="stylesheet", href="/styles/vector_1.css"))
         head.append(soup.new_tag("link", rel="stylesheet", href="/styles/vector_2.css"))
         head.append(soup.new_tag("link", rel="stylesheet", href="/styles/vector_3.css"))
         
-        # Inject custom fixes for Vector 2022 visual layout & logo
+        # Inject modern Cyber-Blue Digimon Master Reborn UI & tableheader fixes
         style_override = soup.new_tag("style")
         style_override.string = """
-        /* Header & Logo styling */
+        /* Global Modern DMR UI Base */
+        body {
+          background: #eef3f9 !important;
+          color: #1e293b !important;
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+        }
+
+        /* Sleek Dark Cyber-Navy Header Bar */
+        .vector-header-container {
+          background: linear-gradient(90deg, #061024 0%, #0d2248 50%, #061024 100%) !important;
+          border-bottom: 2px solid #2563eb !important;
+          box-shadow: 0 4px 18px rgba(6, 16, 36, 0.25) !important;
+          max-width: 100% !important;
+          width: 100% !important;
+          margin: 0 !important;
+          padding: 0 !important;
+        }
+        .mw-header {
+          max-width: 1360px !important;
+          margin: 0 auto !important;
+          padding: 8px 1.5rem !important;
+          min-height: 66px !important;
+          background: transparent !important;
+          color: #ffffff !important;
+          overflow: visible !important;
+        }
+
+        /* Logo styling (transparent PNG cutout) */
         .mw-logo {
           display: flex !important;
           align-items: center !important;
           text-decoration: none !important;
           height: 100% !important;
+          gap: 10px !important;
         }
         .mw-logo img.mw-logo-icon {
           width: auto !important;
-          height: 44px !important;
-          max-width: 140px !important;
+          height: 50px !important;
+          max-width: 170px !important;
           object-fit: contain !important;
           position: static !important;
           top: auto !important;
           display: block !important;
+          filter: drop-shadow(0 2px 6px rgba(56, 189, 248, 0.35)) !important;
         }
         .mw-logo-wordmark, .mw-logo-tagline, .mw-logo-container {
+          display: none !important;
+        }
+
+        /* Header Buttons, Menu Icon & Search Input on Dark Navy Bar */
+        .vector-header .cdx-button--weight-quiet,
+        .vector-header .vector-dropdown-label {
+          color: #e2e8f0 !important;
+        }
+        .vector-header .cdx-button--weight-quiet:hover,
+        .vector-header .vector-dropdown-label:hover {
+          background-color: rgba(255, 255, 255, 0.12) !important;
+        }
+        .vector-header .vector-dropdown-content,
+        .vector-header .vector-dropdown-content a {
+          color: #1e293b !important;
+        }
+        .vector-header .vector-dropdown-content {
+          background: #ffffff !important;
+          border-radius: 8px !important;
+          border: 1px solid #cbd5e1 !important;
+          box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18) !important;
+        }
+        #searchInput, .vector-search-box .cdx-text-input__input {
+          background: rgba(255, 255, 255, 0.96) !important;
+          color: #0f172a !important;
+          border: 1px solid #3b82f6 !important;
+          border-radius: 6px 0 0 6px !important;
+        }
+        #searchform .cdx-search-input__end-button {
+          background: #2563eb !important;
+          color: #ffffff !important;
+          border: 1px solid #2563eb !important;
+          border-radius: 0 6px 6px 0 !important;
+          font-weight: 600 !important;
+        }
+        #searchform .cdx-search-input__end-button:hover {
+          background: #1d4ed8 !important;
+        }
+
+        /* Hide logged-out MediaWiki clutter (Login/Create Account/Edit/View Source) */
+        .vector-user-links,
+        #p-personal,
+        #vector-page-tools-dropdown,
+        #p-views,
+        .vector-page-toolbar,
+        #siteSub {
           display: none !important;
         }
 
@@ -550,6 +628,96 @@ def transform_page_html(title="Main Page"):
           display: block !important;
         }
 
+        /* Clean Main Card Container */
+        .mw-page-container {
+          background: transparent !important;
+          max-width: 1360px !important;
+          margin: 18px auto 32px auto !important;
+          padding: 0 1.25rem !important;
+        }
+        .mw-page-container-inner {
+          background: #ffffff !important;
+          border-radius: 12px !important;
+          border: 1px solid #dbe4f0 !important;
+          box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06) !important;
+          padding: 1.5rem 2rem !important;
+        }
+        #firstHeading, .mw-first-heading {
+          color: #0f172a !important;
+          font-weight: 700 !important;
+          border-bottom: 2px solid #2563eb !important;
+          padding-bottom: 8px !important;
+          margin-bottom: 16px !important;
+        }
+
+        /* Main Page Hero Banner */
+        .dmr-hero-banner {
+          position: relative;
+          width: 100%;
+          border-radius: 12px;
+          overflow: hidden;
+          margin: 0 0 1.5rem 0;
+          border: 1px solid rgba(59, 130, 246, 0.35);
+          box-shadow: 0 10px 28px rgba(6, 16, 36, 0.22);
+          background: #040b17;
+        }
+        .dmr-hero-banner img {
+          width: 100%;
+          height: 250px;
+          object-fit: cover;
+          object-position: center;
+          display: block;
+        }
+        .dmr-hero-caption {
+          background: linear-gradient(90deg, rgba(6, 16, 36, 0.94) 0%, rgba(15, 38, 82, 0.92) 100%);
+          padding: 10px 18px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 8px;
+          border-top: 1px solid rgba(96, 165, 250, 0.3);
+        }
+        .dmr-hero-badge {
+          background: #2563eb;
+          color: #ffffff;
+          font-size: 0.78rem;
+          font-weight: 700;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          padding: 3px 10px;
+          border-radius: 999px;
+        }
+        .dmr-hero-desc {
+          color: #cbd5e1;
+          font-size: 0.88rem;
+          font-weight: 500;
+        }
+
+        /* Fix chunky black text-outline on .tableheader & match cyber-blue theme */
+        .tableheader,
+        th.tableheader,
+        td.tableheader,
+        table.wikitable > tr > th.tableheader,
+        table.wikitable > * > tr > th.tableheader,
+        table.wikitable > tr > td.tableheader,
+        table.wikitable > * > tr > td.tableheader {
+          background: linear-gradient(135deg, #0b1a36 0%, #153162 100%) !important;
+          background-image: linear-gradient(135deg, #0b1a36 0%, #153162 100%) !important;
+          color: #ffffff !important;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+          -webkit-text-stroke: 0 !important;
+          font-weight: 600 !important;
+          letter-spacing: 0.015em !important;
+          border: 1px solid #1e4280 !important;
+          padding: 7px 12px !important;
+        }
+        .tableheader a,
+        .tableheader a:visited,
+        th.tableheader a {
+          color: #7cc4ff !important;
+        }
+
         /* Clean right-floated Infobox */
         .infobox, table.infobox, #scraper-infobox {
           float: right !important;
@@ -557,7 +725,10 @@ def transform_page_html(title="Main Page"):
           margin: 0 0 1.5em 1.75em !important;
           width: 320px !important;
           max-width: 320px !important;
-          background: #f8f9fa !important;
+          background: #f8fafc !important;
+          border-radius: 8px !important;
+          overflow: hidden !important;
+          box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06) !important;
         }
 
         /* Prevent evolution tables & headings from clearing floats and jumping underneath */
@@ -567,26 +738,37 @@ def transform_page_html(title="Main Page"):
 
         /* Wikitable clean styling */
         table.wikitable {
-          background-color: #f8f9fa !important;
-          color: #202122 !important;
-          border: 1px solid #a2a9b1 !important;
+          background-color: #ffffff !important;
+          color: #1e293b !important;
+          border: 1px solid #cbd5e1 !important;
           border-collapse: collapse !important;
         }
         table.wikitable > tr > th, table.wikitable > tr > td,
         table.wikitable > * > tr > th, table.wikitable > * > tr > td {
-          border: 1px solid #a2a9b1 !important;
-          padding: 0.25em 0.5em !important;
+          border: 1px solid #cbd5e1 !important;
+          padding: 0.4em 0.65em !important;
         }
-        table.wikitable > tr > th, table.wikitable > * > tr > th {
-          background-color: #eaecf0 !important;
+        table.wikitable > tr > th:not(.tableheader),
+        table.wikitable > * > tr > th:not(.tableheader) {
+          background-color: #e8eff8 !important;
+          color: #0f172a !important;
+          font-weight: 600 !important;
           text-align: center !important;
         }
 
-        /* Proper left-aligned page container matching Wikipedia & DMO Wiki */
-        .mw-page-container {
-          max-width: 1360px !important;
-          margin: 0 auto !important;
-          padding: 0 1.5rem !important;
+        /* Table of Contents & Category Box */
+        #toc, .toc {
+          background: #f8fafc !important;
+          border: 1px solid #cbd5e1 !important;
+          border-radius: 8px !important;
+          padding: 10px 16px !important;
+        }
+        #catlinks {
+          background: #f8fafc !important;
+          border: 1px solid #cbd5e1 !important;
+          border-radius: 8px !important;
+          padding: 10px 14px !important;
+          margin-top: 24px !important;
         }
 
         /* Align inline icons in tables */
@@ -628,9 +810,9 @@ def transform_page_html(title="Main Page"):
           width: max-content !important;
           max-width: 480px !important;
           background: #ffffff !important;
-          border: 1px solid #a2a9b1 !important;
-          border-radius: 6px !important;
-          box-shadow: 0 8px 24px rgba(0,0,0,0.2) !important;
+          border: 1px solid #cbd5e1 !important;
+          border-radius: 8px !important;
+          box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18) !important;
           z-index: 9999999 !important;
           margin-top: 4px !important;
           max-height: 420px !important;
@@ -679,7 +861,12 @@ def transform_page_html(title="Main Page"):
         """
         head.append(style_override)
 
-    # 2. Decompose external ads, beacons, tracking scripts, Discover more
+    # Ensure header logo always points directly to our transparent DMR logo
+    for img in list(soup.find_all("img", class_="mw-logo-icon")):
+        img["src"] = "/styles/logo.png?v=3"
+        img["alt"] = "Digimon Master Reborn Wiki"
+
+    # 2. Decompose external ads, beacons, tracking scripts, Discover more, google-anno
     for s in list(soup.find_all("script")):
         src = s.get("src", "")
         if any(k in src for k in ["pagead", "googletagmanager", "fundingchoices", "cloudflare", "load.php"]):
@@ -691,6 +878,11 @@ def transform_page_html(title="Main Page"):
         (el.name == 'iframe' and any(k in el.get('src', '') for k in ['google', 'recaptcha', 'sodar', 'doubleclick']))
     ))):
         ad.decompose()
+
+    # Unwrap Google AdSense inline text annotation links/wrappers (google-anno-skip, google-anno-sc)
+    for ganno in list(soup.find_all(class_=lambda c: c and "google-anno" in str(c))):
+        if getattr(ganno, "attrs", None) is not None:
+            ganno.unwrap()
 
     for el in list(soup.find_all(string=lambda t: t and 'Discover more' in t)):
         p = el.parent
@@ -732,6 +924,23 @@ def transform_page_html(title="Main Page"):
                 curr.decompose()
                 curr = nxt
             h.decompose()
+
+    # Inject Hero Banner at the top of Main Page
+    if clean_title == "Main Page":
+        parser_out = soup.find(class_="mw-parser-output")
+        if parser_out and not parser_out.find(class_="dmr-hero-banner"):
+            banner_div = soup.new_tag("div", **{"class": "dmr-hero-banner"})
+            banner_img = soup.new_tag("img", src="/styles/banner.jpg?v=2", alt="Digimon Master Reborn Wiki")
+            caption_div = soup.new_tag("div", **{"class": "dmr-hero-caption"})
+            badge_span = soup.new_tag("span", **{"class": "dmr-hero-badge"})
+            badge_span.string = "Digimon Master Reborn Database"
+            desc_span = soup.new_tag("span", **{"class": "dmr-hero-desc"})
+            desc_span.string = "Digivolutions, Stats, Quests, Seals, Equipment & Maps (Verdandi & Odaiba)"
+            caption_div.append(badge_span)
+            caption_div.append(desc_span)
+            banner_div.append(banner_img)
+            banner_div.append(caption_div)
+            parser_out.insert(0, banner_div)
 
     # Rebrand & update "New Digimon" section on Main Page to show DMR pinnacle Digimon (SSS+)
     for ndh in list(soup.find_all(lambda el: el.name in ["div", "h2", "h3"] and "tableheader" in el.get("class", []) and "new digimon" in el.get_text().lower())):
@@ -1049,6 +1258,57 @@ def transform_page_html(title="Main Page"):
     if catlinks and not catlinks.find_all("a"):
         catlinks.decompose()
 
+    # 9.8 Prune empty placeholder headings (bottom-up from h5 to h2) inside .mw-parser-output
+    parser_out = soup.find(class_="mw-parser-output")
+    if parser_out:
+        h_lvls = {"h1": 1, "h2": 2, "h3": 3, "h4": 4, "h5": 5}
+        for lvl in [5, 4, 3, 2]:
+            for h in list(parser_out.find_all(f"h{lvl}")):
+                if getattr(h, "attrs", None) is None:
+                    continue
+                if h.get("id") == "mw-toc-heading" or "contents" in h.get_text(strip=True).lower():
+                    continue
+                has_content = False
+                to_clean = []
+                curr = h.next_sibling
+                while curr:
+                    if isinstance(curr, Comment):
+                        curr = curr.next_sibling
+                        continue
+                    cname = getattr(curr, "name", None)
+                    if cname in h_lvls and h_lvls[cname] <= lvl:
+                        break
+                    if cname:
+                        c_classes = curr.get("class") or []
+                        if cname in ["style", "meta", "link", "script"] or "printfooter" in c_classes or curr.get("id") == "catlinks":
+                            curr = curr.next_sibling
+                            continue
+                        if cname in ["table", "ul", "ol", "img", "dl", "pre"] or curr.find("img") or curr.find("table") or curr.find("ul") or curr.find("ol") or curr.get_text(strip=True):
+                            has_content = True
+                            break
+                        to_clean.append(curr)
+                    else:
+                        if str(curr).strip():
+                            has_content = True
+                            break
+                    curr = curr.next_sibling
+
+                if not has_content:
+                    # Also remove matching TOC link if one exists
+                    headline = h.find(class_="mw-headline")
+                    if headline and headline.get("id"):
+                        hid = headline["id"]
+                        for a in list(soup.find_all("a", href=f"#{hid}")):
+                            li = a.find_parent("li")
+                            if li:
+                                li.decompose()
+                            else:
+                                a.decompose()
+                    for empty_el in to_clean:
+                        if getattr(empty_el, "attrs", None) is not None:
+                            empty_el.decompose()
+                    h.decompose()
+
     # 10. Inject live search script into the MediaWiki search bar
     body = soup.find("body")
     if body:
@@ -1198,19 +1458,22 @@ def render_structured_page(title, page_data):
   <link rel="stylesheet" href="/styles/vector_2.css">
   <link rel="stylesheet" href="/styles/vector_3.css">
 </head>
-<body class="skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-{quote(title)} rootpage-{quote(title)} skin-vector-2022 action-view">
-  <div class="mw-page-container">
-    <header class="vector-header mw-header" style="padding: 10px 20px; border-bottom: 1px solid #c8ccd1; display: flex; align-items: center; justify-content: space-between;">
-      <a href="/wiki/Main_Page" style="display: flex; align-items: center; text-decoration: none; gap: 10px;">
-        <img src="/styles/logo.png" style="height: 44px; width: auto; object-fit: contain;">
-        <span style="font-weight: bold; font-size: 1.2rem; color: #202122;">Digimon Master Reborn Wiki</span>
+<body class="skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject page-{quote(title)} rootpage-{quote(title)} skin-vector-2022 action-view" style="background: #eef3f9; margin: 0;">
+  <div style="background: linear-gradient(90deg, #061024 0%, #0d2248 50%, #061024 100%); border-bottom: 2px solid #2563eb; box-shadow: 0 4px 18px rgba(6, 16, 36, 0.25);">
+    <header class="vector-header mw-header" style="max-width: 1360px; margin: 0 auto; padding: 8px 24px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; background: transparent;">
+      <a href="/wiki/Main_Page" style="display: flex; align-items: center; text-decoration: none; gap: 12px;">
+        <img src="/styles/logo.png?v=3" style="height: 48px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(56,189,248,0.35));">
+        <span style="font-weight: 700; font-size: 1.15rem; color: #ffffff; letter-spacing: 0.02em;">Digimon Master Reborn Wiki</span>
       </a>
-      <form action="/" method="GET" style="display: flex; gap: 6px;">
-        <input type="text" name="search" id="searchInput" placeholder="Search DMR Wiki..." style="padding: 6px 10px; border: 1px solid #a2a9b1; border-radius: 4px;">
+      <form action="/" method="GET" style="display: flex; gap: 0;">
+        <input type="text" name="search" id="searchInput" placeholder="Search DMR Wiki..." style="padding: 7px 12px; border: 1px solid #3b82f6; border-radius: 6px 0 0 6px; min-width: 260px; background: #ffffff; color: #0f172a;">
+        <button type="submit" style="padding: 7px 14px; background: #2563eb; color: #ffffff; border: 1px solid #2563eb; border-radius: 0 6px 6px 0; font-weight: 600; cursor: pointer;">Search</button>
       </form>
     </header>
-    <div class="mw-content-container" style="padding: 20px 40px; max-width: 1200px;">
-      <h1 id="firstHeading" class="firstHeading mw-first-heading">{clean_title}</h1>
+  </div>
+  <div class="mw-page-container" style="max-width: 1360px; margin: 18px auto 32px auto; padding: 0 1.25rem;">
+    <div class="mw-content-container" style="background: #ffffff; border-radius: 12px; border: 1px solid #dbe4f0; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06); padding: 24px 32px;">
+      <h1 id="firstHeading" class="firstHeading mw-first-heading" style="color: #0f172a; font-weight: 700; border-bottom: 2px solid #2563eb; padding-bottom: 8px; margin-top: 0;">{clean_title}</h1>
       <div style="margin-bottom: 1.5rem;">{cats_html}</div>
       <div id="bodyContent" class="mw-parser-output">
         {paragraphs}
@@ -1352,19 +1615,22 @@ def render_search_results_page(query, matches):
     }}
   </style>
 </head>
-<body class="skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector-2022 action-view">
-  <div class="mw-page-container">
-    <header class="vector-header mw-header" style="padding: 10px 20px; border-bottom: 1px solid #c8ccd1; display: flex; align-items: center; justify-content: space-between;">
-      <a href="/wiki/Main_Page" class="mw-logo" style="display: flex; align-items: center; text-decoration: none; gap: 10px;">
-        <img src="/styles/logo.png" style="height: 44px; width: auto; object-fit: contain;">
-        <span style="font-weight: bold; font-size: 1.2rem; color: #202122;">Digimon Master Reborn Wiki</span>
+<body class="skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector-2022 action-view" style="background: #eef3f9; margin: 0;">
+  <div style="background: linear-gradient(90deg, #061024 0%, #0d2248 50%, #061024 100%); border-bottom: 2px solid #2563eb; box-shadow: 0 4px 18px rgba(6, 16, 36, 0.25);">
+    <header class="vector-header mw-header" style="max-width: 1360px; margin: 0 auto; padding: 8px 24px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; background: transparent;">
+      <a href="/wiki/Main_Page" class="mw-logo" style="display: flex; align-items: center; text-decoration: none; gap: 12px;">
+        <img src="/styles/logo.png?v=3" style="height: 48px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(56,189,248,0.35));">
+        <span style="font-weight: 700; font-size: 1.15rem; color: #ffffff; letter-spacing: 0.02em;">Digimon Master Reborn Wiki</span>
       </a>
-      <form action="/" method="GET" style="display: flex; gap: 6px;">
-        <input type="text" name="search" id="searchInput" value="{clean_query}" placeholder="Search DMR Wiki..." style="padding: 6px 12px; border: 1px solid #a2a9b1; border-radius: 4px; min-width: 280px; font-size: 0.95rem;">
+      <form action="/" method="GET" style="display: flex; gap: 0;">
+        <input type="text" name="search" id="searchInput" value="{clean_query}" placeholder="Search DMR Wiki..." style="padding: 7px 12px; border: 1px solid #3b82f6; border-radius: 6px 0 0 6px; min-width: 280px; font-size: 0.95rem; background: #ffffff; color: #0f172a;">
+        <button type="submit" style="padding: 7px 14px; background: #2563eb; color: #ffffff; border: 1px solid #2563eb; border-radius: 0 6px 6px 0; font-weight: 600; cursor: pointer;">Search</button>
       </form>
     </header>
-    <div class="mw-content-container" style="padding: 24px 30px; max-width: 1200px;">
-      <h1 id="firstHeading" class="firstHeading mw-first-heading" style="font-size: 1.8rem; border-bottom: 1px solid #a2a9b1; padding-bottom: 8px; margin-top: 0;">Search Results</h1>
+  </div>
+  <div class="mw-page-container" style="max-width: 1360px; margin: 18px auto 32px auto; padding: 0 1.25rem;">
+    <div class="mw-content-container" style="background: #ffffff; border-radius: 12px; border: 1px solid #dbe4f0; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06); padding: 24px 32px;">
+      <h1 id="firstHeading" class="firstHeading mw-first-heading" style="font-size: 1.8rem; color: #0f172a; font-weight: 700; border-bottom: 2px solid #2563eb; padding-bottom: 8px; margin-top: 0;">Search Results</h1>
       <div id="bodyContent" class="mw-parser-output" style="margin-top: 1.25rem;">
         {results_html}
       </div>
@@ -1572,19 +1838,22 @@ def render_page_shell(title, inner_content_html):
     }}
   </style>
 </head>
-<body class="skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector-2022 action-view">
-  <div class="mw-page-container">
-    <header class="vector-header mw-header" style="padding: 10px 20px; border-bottom: 1px solid #c8ccd1; display: flex; align-items: center; justify-content: space-between;">
-      <a href="/wiki/Main_Page" class="mw-logo" style="display: flex; align-items: center; text-decoration: none; gap: 10px;">
-        <img src="/styles/logo.png" class="mw-logo-icon" alt="DMR Wiki" style="height: 44px; width: auto; object-fit: contain;">
-        <span style="font-weight: bold; font-size: 1.2rem; color: #202122;">Digimon Master Reborn Wiki</span>
+<body class="skin-vector skin-vector-search-vue mediawiki ltr sitedir-ltr mw-hide-empty-elt ns-0 ns-subject skin-vector-2022 action-view" style="background: #eef3f9; margin: 0;">
+  <div style="background: linear-gradient(90deg, #061024 0%, #0d2248 50%, #061024 100%); border-bottom: 2px solid #2563eb; box-shadow: 0 4px 18px rgba(6, 16, 36, 0.25);">
+    <header class="vector-header mw-header" style="max-width: 1360px; margin: 0 auto; padding: 8px 24px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; background: transparent;">
+      <a href="/wiki/Main_Page" class="mw-logo" style="display: flex; align-items: center; text-decoration: none; gap: 12px;">
+        <img src="/styles/logo.png?v=3" class="mw-logo-icon" alt="DMR Wiki" style="height: 48px; width: auto; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(56,189,248,0.35));">
+        <span style="font-weight: 700; font-size: 1.15rem; color: #ffffff; letter-spacing: 0.02em;">Digimon Master Reborn Wiki</span>
       </a>
-      <form action="/" method="GET" style="display: flex; gap: 6px;">
-        <input type="text" name="search" id="searchInput" placeholder="Search DMR Wiki..." style="padding: 6px 10px; border: 1px solid #a2a9b1; border-radius: 4px; min-width: 260px;">
+      <form action="/" method="GET" style="display: flex; gap: 0;">
+        <input type="text" name="search" id="searchInput" placeholder="Search DMR Wiki..." style="padding: 7px 12px; border: 1px solid #3b82f6; border-radius: 6px 0 0 6px; min-width: 260px; background: #ffffff; color: #0f172a;">
+        <button type="submit" style="padding: 7px 14px; background: #2563eb; color: #ffffff; border: 1px solid #2563eb; border-radius: 0 6px 6px 0; font-weight: 600; cursor: pointer;">Search</button>
       </form>
     </header>
-    <div class="mw-content-container" style="padding: 24px 30px; max-width: 1200px;">
-      <h1 id="firstHeading" class="firstHeading mw-first-heading" style="font-size: 1.8rem; border-bottom: 1px solid #a2a9b1; padding-bottom: 6px; margin-top: 0;">{clean_title}</h1>
+  </div>
+  <div class="mw-page-container" style="max-width: 1360px; margin: 18px auto 32px auto; padding: 0 1.25rem;">
+    <div class="mw-content-container" style="background: #ffffff; border-radius: 12px; border: 1px solid #dbe4f0; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06); padding: 24px 32px;">
+      <h1 id="firstHeading" class="firstHeading mw-first-heading" style="font-size: 1.8rem; color: #0f172a; font-weight: 700; border-bottom: 2px solid #2563eb; padding-bottom: 8px; margin-top: 0;">{clean_title}</h1>
       <div id="bodyContent" class="mw-parser-output" style="margin-top: 1rem;">
         {inner_content_html}
       </div>
