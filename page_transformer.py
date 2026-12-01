@@ -69,8 +69,6 @@ KNOWN_ALIASES = {
     'digivice': 'Digivices',
     'card master': 'Card System',
     'guide: true digivice': 'Digivices',
-    'guide: d-ark limited edition': 'Digivices',
-    'guide: xros loader': 'Digivices',
     'last evolution: kizuna': 'Main Page',
     'ab': 'Omegamon Alter-B',
     'alter-b': 'Omegamon Alter-B',
@@ -307,12 +305,13 @@ BEYOND_ODAIBA_SUBSTRINGS = [
     "kaiser's laboratory", 'digimon kaiser (dungeon)', "kaiser's shining spirit box",
     'chasing digimon kaiser', "digimon kaiser's skullgreymon", "digimon kaiser's scream",
     # D-Reaper Area, Shinjuku, Maps & Items
-    'd-reaper', 'd reaper', 'dreaper', 'shinjuku',
+    'd-reaper', 'd reaper', 'dreaper', 'shinjuku', 'd-ark',
     # Nightmare maps
     'the top of a nightmare',
     # Xros Wars & Misc
     'green zone', 'miso village', 'neverland', 'village of smiles',
     'rainbow bridge', "gankoomon's training ground", "gankoomon’s training ground",
+    'xros loader', 'fusion loader', 'susa digivice', 'eos digivice', 'eos dvice',
     # Recent post-OX systems
     'digital draw', 'digital fusion', 'd-unit', 'd-unit hacking', 'd-unit fusion', 'digimon breakthrough'
 ]
@@ -793,10 +792,21 @@ def transform_page_html(title="Main Page"):
                     curr = nxt
                 h.decompose()
 
-    # 7. Purge Spiral Key Ring, Zero Unit, Kaiser Goggles, Ghost Key, and Post-OX sections & table rows
+    # 7. Purge Spiral Key Ring, Zero Unit, Kaiser Goggles, Ghost Key, D-Ark, New Dungeon Digivices, Cite errors/refs, and Post-OX sections
+    # 7.0 Purge Cite errors and reference lists/footnotes
+    for el in list(soup.find_all(class_=lambda c: c and ("mw-ext-cite-error" in c or "mw-references-wrap" in c))):
+        if getattr(el, "attrs", None) is not None:
+            el.decompose()
+    for el in list(soup.find_all("ol", class_="references")):
+        if getattr(el, "attrs", None) is not None:
+            el.decompose()
+    for el in list(soup.find_all("sup", class_="reference")):
+        if getattr(el, "attrs", None) is not None:
+            el.decompose()
+
     # A. Purge TOC links
     for a in list(soup.find_all("a")):
-        if not getattr(a, "attrs", None) or "href" not in a.attrs:
+        if getattr(a, "attrs", None) is None or "href" not in a.attrs:
             continue
         href = str(a.get("href", "")).lower()
         text = a.get_text().lower()
@@ -804,7 +814,8 @@ def transform_page_html(title="Main Page"):
             "spiral_key", "spiral key", "ghost_key", "ghost key",
             "kaiser´s_goggles", "kaiser's_goggles", "zero_unit", "zero unit", "neverland",
             "digital_draw", "digital draw", "digital_fusion", "digital fusion",
-            "d-unit", "d_unit", "breakthrough", "傭兵"
+            "d-unit", "d_unit", "breakthrough", "傭兵",
+            "d-ark", "d_ark", "new_dungeon", "susa_digivice", "eos_digivice", "key_rings", "key rings"
         ]):
             parent_li = a.find_parent("li")
             if parent_li:
@@ -820,6 +831,8 @@ def transform_page_html(title="Main Page"):
         "digimon frontier series", "digimon frontier", "frontier series"
     ]
     for col in list(soup.find_all(class_=lambda c: c and "mw-collapsible" in c)):
+        if getattr(col, "attrs", None) is None:
+            continue
         col_text = col.get_text().strip().lower()
         if any(s in col_text for s in removed_series_keywords):
             prev = col.find_previous_sibling(["div", "p", "h3", "h4"])
@@ -827,28 +840,35 @@ def transform_page_html(title="Main Page"):
                 prev.decompose()
             col.decompose()
 
-    # C. Purge Section Headings (h1, h2, h3, h4, h5, span.mw-headline)
+    # C. Purge Section Headings (h1, h2, h3, h4, h5, span.mw-headline) respecting heading hierarchy
     bad_headings = [
-        "spiral key", "spiral key ring", "ghost key", "ghost keyring",
+        "spiral key", "spiral key ring", "ghost key", "ghost keyring", "key rings",
         "kaiser´s goggles", "kaiser's goggles", "digimon kaiser´s goggles",
         "zero unit", "zero-unit", "zerounit",
         "spiral mountain series", "spiral mountain",
         "d-reaper series", "d-reaper", "d reaper",
         "kaiser domain series", "kaiser domain",
         "digimon frontier series", "digimon frontier", "frontier series",
-        "digital draw", "digital fusion", "d-unit", "d-unit hacking", "d-unit fusion", "digimon breakthrough"
+        "digital draw", "digital fusion", "d-unit", "d-unit hacking", "d-unit fusion", "digimon breakthrough",
+        "d-ark limited edition auras", "d-ark",
+        "new dungeon´s digivice", "new dungeon's digivice", "new dungeon’s digivice",
+        "susa digivice", "eos digivice"
     ]
+    h_levels = {"h1": 1, "h2": 2, "h3": 3, "h4": 4, "h5": 5}
     for h in list(soup.find_all(["h1", "h2", "h3", "h4", "h5", "span"])):
-        if not getattr(h, "attrs", None):
+        if getattr(h, "attrs", None) is None:
             continue
-        if h.name == "span" and "mw-headline" not in h.get("class", []):
+        if h.name == "span" and "mw-headline" not in (h.get("class") or []):
             continue
         h_text = h.get_text().strip().lower()
         if len(h_text) < 100 and any(k in h_text for k in bad_headings):
             parent_h = h.find_parent(["h1", "h2", "h3", "h4", "h5"]) or h
+            if getattr(parent_h, "attrs", None) is None:
+                continue
+            target_lvl = h_levels.get(parent_h.name, 6)
             curr = parent_h.next_sibling
             while curr:
-                if hasattr(curr, "name") and curr.name in ["h1", "h2", "h3", "h4", "h5"]:
+                if hasattr(curr, "name") and curr.name in h_levels and h_levels[curr.name] <= target_lvl:
                     break
                 nxt = curr.next_sibling
                 if hasattr(curr, "decompose"):
@@ -856,18 +876,29 @@ def transform_page_html(title="Main Page"):
                 curr = nxt
             parent_h.decompose()
 
+    # D0. Decompose standalone Zero Unit stat tables completely so no headless stat rows remain
+    for t in list(soup.find_all("table")):
+        if getattr(t, "attrs", None) is None:
+            continue
+        first_tr = t.find("tr")
+        if first_tr:
+            first_txt = first_tr.get_text().strip().lower()
+            if len(t.get_text().strip()) < 600 and any(z in first_txt for z in ["zero unit", "zero-unit", "zerounit"]):
+                t.decompose()
+
     # D. Purge table rows
     bad_row_keywords = [
         "spiral key", "spiral key ring", "ghost key", "ghost keyring",
         "zero unit", "zero-unit", "zerounit",
-        "kaiser´s goggles", "kaiser's goggles", "tamer’s goggles", "tamer's goggles",
+        "kaiser´s goggles", "kaiser's goggles", "digimon kaiser´s goggles",
         "materials collectible from spiral mountain", "materials collectible from forest of the beginning",
         "materials collectible from forest of marionette", "materials collectible from metal empire",
         "neverland", "gentle breeze village", "breeze village",
-        "digital draw", "digital fusion", "d-unit", "d-unit hacking", "d-unit fusion", "digimon breakthrough"
+        "digital draw", "digital fusion", "d-unit", "d-unit hacking", "d-unit fusion", "digimon breakthrough",
+        "d-ark", "susa digivice", "eos digivice", "eos dvice", "ring of light weekly", "xros,fusion"
     ]
     for tr in list(soup.find_all("tr")):
-        if not getattr(tr, "attrs", None):
+        if getattr(tr, "attrs", None) is None:
             continue
         # Never decompose layout container rows that hold child tables or columns
         if tr.find("table"):
@@ -906,10 +937,11 @@ def transform_page_html(title="Main Page"):
         "傭兵數碼精靈", "%e5%82%ad%e5%85%b5%e6%95%b8%e7%a2%bc%e7%b2%be%e9%9d%88",
         "gentle breeze village", "flame terminal", "wind factory", "terminal underground",
         "spiral mountain", "kaiser's territory", "shinjuku (d-reaper)", "rainbow bridge",
-        "gankoomon’s training ground", "gankoomon's training ground", "abbadomon core", "negamon"
+        "gankoomon’s training ground", "gankoomon's training ground", "abbadomon core", "negamon",
+        "d-ark", "xros loader", "fusion loader"
     ]
     for a in list(soup.find_all("a", href=True)):
-        if not getattr(a, "attrs", None):
+        if getattr(a, "attrs", None) is None:
             continue
         href = a.get("href", "")
         if not href:
@@ -981,6 +1013,13 @@ def transform_page_html(title="Main Page"):
                     prev_imgs = prev_td.find_all("img")
                     if prev_imgs and not prev_td.find("a") and all(any(arr in (img.get("src") or "").lower() for arr in ARROW_FILENAMES) for img in prev_imgs):
                         prev_td.clear()
+
+    # 9.6 Decompose completely empty tables left over from section/row pruning
+    for table in list(soup.find_all("table")):
+        if getattr(table, "attrs", None) is None:
+            continue
+        if not table.get_text(strip=True) and not table.find("img"):
+            table.decompose()
 
     # 10. Inject live search script into the MediaWiki search bar
     body = soup.find("body")

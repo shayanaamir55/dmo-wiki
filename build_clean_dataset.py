@@ -86,12 +86,13 @@ BEYOND_ODAIBA_SUBSTRINGS = [
     "kaiser's laboratory", 'digimon kaiser (dungeon)', "kaiser's shining spirit box",
     'chasing digimon kaiser', "digimon kaiser's skullgreymon", "digimon kaiser's scream",
     # D-Reaper Area, Shinjuku, Maps & Items
-    'd-reaper', 'd reaper', 'dreaper', 'shinjuku',
+    'd-reaper', 'd reaper', 'dreaper', 'shinjuku', 'd-ark',
     # Nightmare maps
     'the top of a nightmare',
     # Xros Wars & Misc
     'green zone', 'miso village', 'neverland', 'village of smiles',
     'rainbow bridge', "gankoomon's training ground", "gankoomon’s training ground",
+    'xros loader', 'fusion loader', 'susa digivice', 'eos digivice', 'eos dvice',
     # Recent post-OX systems
     'digital draw', 'digital fusion', 'd-unit', 'd-unit hacking', 'd-unit fusion', 'digimon breakthrough'
 ]
