@@ -316,12 +316,26 @@ BEYOND_ODAIBA_SUBSTRINGS = [
     'digital draw', 'digital fusion', 'd-unit', 'd-unit hacking', 'd-unit fusion', 'digimon breakthrough'
 ]
 
+MAINTENANCE_CATEGORIES = {
+    'pages with reference errors',
+    'missing digimon image',
+    'pages using duplicate arguments in template calls',
+    'pages with broken file links',
+    'missing attack image',
+    'missing attack type',
+    'missing elemental attribute',
+}
+
 def is_excluded_page(title):
     if not title:
         return False
     tl = title.lower().strip()
     if tl in WHITELIST_KEEP:
         return False
+
+    tl_no_cat = tl.replace("category:", "", 1).strip() if tl.startswith("category:") else tl
+    if tl_no_cat in MAINTENANCE_CATEGORIES:
+        return True
 
     if tl in EXACT_EXCLUDES:
         return True
@@ -810,12 +824,14 @@ def transform_page_html(title="Main Page"):
             continue
         href = str(a.get("href", "")).lower()
         text = a.get_text().lower()
-        if any(k in href or k in text for k in [
+        if "no_set-effect" not in href and "no set-effect" not in text and any(k in href or k in text for k in [
             "spiral_key", "spiral key", "ghost_key", "ghost key",
             "kaiser´s_goggles", "kaiser's_goggles", "zero_unit", "zero unit", "neverland",
             "digital_draw", "digital draw", "digital_fusion", "digital fusion",
             "d-unit", "d_unit", "breakthrough", "傭兵",
-            "d-ark", "d_ark", "new_dungeon", "susa_digivice", "eos_digivice", "key_rings", "key rings"
+            "d-ark", "d_ark", "new_dungeon", "susa_digivice", "eos_digivice", "key_rings", "key rings",
+            "set_clothing", "set clothing", "set-effect´s", "set-effect's", "armor_parts", "armor parts",
+            "perma_costume", "perma costume", "perma_id_cards", "perma id cards", "magnetic_id_card", "magnetic id card"
         ]):
             parent_li = a.find_parent("li")
             if parent_li:
@@ -852,7 +868,9 @@ def transform_page_html(title="Main Page"):
         "digital draw", "digital fusion", "d-unit", "d-unit hacking", "d-unit fusion", "digimon breakthrough",
         "d-ark limited edition auras", "d-ark",
         "new dungeon´s digivice", "new dungeon's digivice", "new dungeon’s digivice",
-        "susa digivice", "eos digivice"
+        "susa digivice", "eos digivice",
+        "set clothing", "set-effect´s", "set-effect's", "armor parts",
+        "perma costume", "perma id cards", "perma id card", "magnetic id card"
     ]
     h_levels = {"h1": 1, "h2": 2, "h3": 3, "h4": 4, "h5": 5}
     for h in list(soup.find_all(["h1", "h2", "h3", "h4", "h5", "span"])):
@@ -861,6 +879,8 @@ def transform_page_html(title="Main Page"):
         if h.name == "span" and "mw-headline" not in (h.get("class") or []):
             continue
         h_text = h.get_text().strip().lower()
+        if "no set-effect" in h_text:
+            continue
         if len(h_text) < 100 and any(k in h_text for k in bad_headings):
             parent_h = h.find_parent(["h1", "h2", "h3", "h4", "h5"]) or h
             if getattr(parent_h, "attrs", None) is None:
@@ -895,7 +915,10 @@ def transform_page_html(title="Main Page"):
         "materials collectible from forest of marionette", "materials collectible from metal empire",
         "neverland", "gentle breeze village", "breeze village",
         "digital draw", "digital fusion", "d-unit", "d-unit hacking", "d-unit fusion", "digimon breakthrough",
-        "d-ark", "susa digivice", "eos digivice", "eos dvice", "ring of light weekly", "xros,fusion"
+        "d-ark", "susa digivice", "eos digivice", "eos dvice", "ring of light weekly", "xros,fusion",
+        "yolei,t.k", "yolei-heart", "t.k-light", "davis-power", "*:spirit",
+        "spirit helmet", "spirit accessory", "spirit top", "spirit bottom", "spirit gloves", "spirit shoes",
+        "perma costume", "magnetic id card"
     ]
     for tr in list(soup.find_all("tr")):
         if getattr(tr, "attrs", None) is None:
@@ -1020,6 +1043,11 @@ def transform_page_html(title="Main Page"):
             continue
         if not table.get_text(strip=True) and not table.find("img"):
             table.decompose()
+
+    # 9.7 Decompose empty #catlinks container if all categories were maintenance/excluded
+    catlinks = soup.find(id="catlinks")
+    if catlinks and not catlinks.find_all("a"):
+        catlinks.decompose()
 
     # 10. Inject live search script into the MediaWiki search bar
     body = soup.find("body")
@@ -1154,7 +1182,7 @@ def transform_page_html(title="Main Page"):
 
 def render_structured_page(title, page_data):
     clean_title = rebrand_text(title)
-    cats = page_data.get("categories", [])
+    cats = [c for c in page_data.get("categories", []) if not is_excluded_page(c)]
     cats_html = "".join([f'<a href="/wiki/{quote(c)}" style="margin-right: 8px; font-size: 0.85rem; background: #eaecf0; padding: 2px 6px; border-radius: 3px; text-decoration: none; color: #3366cc;">{c}</a>' for c in cats])
 
     text_content = page_data.get("text", "")
@@ -1225,6 +1253,7 @@ def render_search_results_page(query, matches):
                     cats = json.loads(cats)
                 except Exception:
                     cats = []
+            cats = [c for c in cats if not is_excluded_page(c)]
 
             # Highlight matching query in title and snippet
             t_escaped = escape_html(t)
