@@ -428,6 +428,12 @@ def is_excluded_page(title):
     if tl in ('digimon frontier', 'breeze village', 'gentle breeze village', 'wind factory', 'flame terminal', 'terminal of flame', 'terminal underground', 'digital world (digimon frontier)'):
         return True
 
+    # Exclude all Patch, Update, and Event pages
+    if any(k in tl for k in ['patch', 'update', 'event', 'anniversary', 'christmas', 'valentine', 'easter', 'happy new year']):
+        return True
+    if re.match(r'^(201\d|202\d)\b', tl) or re.match(r'^\d{2}/\d{2}/\d{4}$', tl):
+        return True
+
     for kw in POST_OX_KEYWORDS:
         if kw in tl:
             return True
@@ -977,12 +983,27 @@ def transform_page_html(title="Main Page"):
     if soup.title and soup.title.string:
         soup.title.string = rebrand_text(soup.title.string)
 
-    # 4. Rebrand text in body
+    # 4. Rebrand text in body and cap any level mentions > 120 (130-180 -> 120)
+    lvl_cap_re = re.compile(r'\b(Lv\.?\s*|Level\s+)(1[3-9]\d)\b', re.IGNORECASE)
     for element in soup.find_all(string=True):
         if element.parent and element.parent.name not in ["script", "style"]:
             orig = str(element)
-            if "Digimon Masters Online" in orig or "DMO Wiki" in orig:
-                element.replace_with(rebrand_text(orig))
+            updated = rebrand_text(orig) if ("Digimon Masters Online" in orig or "DMO Wiki" in orig) else orig
+            if lvl_cap_re.search(updated):
+                updated = lvl_cap_re.sub(r'\g<1>120', updated)
+            if updated != orig:
+                element.replace_with(updated)
+
+    # Cap Experience Table rows at Level 120
+    if clean_title == "Experience Table":
+        for tr in list(soup.find_all("tr")):
+            if getattr(tr, "attrs", None) is None or tr.find("table"):
+                continue
+            first_cell = tr.find(["td", "th"])
+            if first_cell:
+                txt = first_cell.get_text(strip=True)
+                if txt.isdigit() and int(txt) > 120:
+                    tr.decompose()
 
     # 5. Remove "Hatching" section
     for h in list(soup.find_all(["h2", "h3"])):

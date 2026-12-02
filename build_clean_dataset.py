@@ -106,6 +106,12 @@ def should_exclude(title, categories=[]):
     if tl in EXACT_EXCLUDES:
         return True
 
+    # Exclude all Patch, Update, and Event pages
+    if any(k in tl for k in ['patch', 'update', 'event', 'anniversary', 'christmas', 'valentine', 'easter', 'happy new year']):
+        return True
+    if re.match(r'^(201\d|202\d)\b', tl) or re.match(r'^\d{2}/\d{2}/\d{4}$', tl):
+        return True
+
     # Exact check for Nightmare map or Nightmare Lv.
     if tl == 'nightmare' or tl.startswith('nightmare lv.'):
         return True
